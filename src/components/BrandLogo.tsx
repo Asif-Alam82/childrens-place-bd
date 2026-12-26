@@ -11,26 +11,27 @@ interface BrandLogoProps {
 /**
  * Vibrant full-color SVG recreation of the Children Place Ltd. brochure emblem:
  * Spiral + 5 joyful sunburst petals paired with colorful classy lettering & tagline.
+ * Responsively scales on narrow mobile viewports (360px–414px) without clipping.
  */
 export function BrandLogo({ compact = false, inverted = false }: BrandLogoProps) {
-  const primary = inverted ? "#FFFDF9" : "#183254";
-  const coral = inverted ? "#FF8A75" : "#EF5B44";
-  const marigold = inverted ? "#FFD066" : "#F4B426";
-  const teal = inverted ? "#5DD6C4" : "#1F9D8B";
-  const sky = inverted ? "#7CC0FA" : "#3B82C4";
-  const berry = inverted ? "#FF8CA8" : "#E05A7A";
+  const primary = inverted ? "#FFFDF9" : "#162B46";
+  const coral = inverted ? "#FF8A75" : "#D44D37";
+  const marigold = inverted ? "#FFD066" : "#E2A422";
+  const teal = inverted ? "#5DD6C4" : "#1A8373";
+  const sky = inverted ? "#7CC0FA" : "#2D70B3";
+  const berry = inverted ? "#FF8CA8" : "#CF4A6A";
   const subtext = inverted ? "rgba(255, 253, 249, 0.78)" : "#56687A";
 
   return (
-    <div className="inline-flex items-center gap-2.5 select-none">
+    <div className="inline-flex items-center gap-1.5 sm:gap-2.5 select-none min-w-0">
       {/* Joyful Sunburst Swirl Emblem from Brochure Cover */}
       <svg
-        width={compact ? 34 : 44}
-        height={compact ? 34 : 44}
         viewBox="0 0 64 64"
         fill="none"
         aria-hidden="true"
-        className="shrink-0"
+        className={`shrink-0 ${
+          compact ? "w-7 h-7 sm:w-8 sm:h-8" : "w-7 h-7 min-[400px]:w-8 min-[400px]:h-8 sm:w-10 sm:h-10"
+        }`}
       >
         <path
           d="M11 31C8.5 29.5 7.5 27.5 9 25.8C10.5 24.2 14.5 25.2 17.5 27.2C18.5 27.9 18.2 29.8 16.5 30.8C14.8 31.8 12.6 31.9 11 31Z"
@@ -61,10 +62,12 @@ export function BrandLogo({ compact = false, inverted = false }: BrandLogoProps)
       </svg>
 
       {/* Colorful Playful-Classy Wordmark + Tagline */}
-      <div className="flex flex-col leading-none">
+      <div className="flex flex-col leading-none min-w-0">
         <span
-          className={`font-serif font-bold tracking-[0.04em] ${
-            compact ? "text-base sm:text-lg" : "text-lg sm:text-[1.25rem]"
+          className={`font-serif font-bold tracking-[0.02em] sm:tracking-[0.04em] whitespace-nowrap ${
+            compact
+              ? "text-sm sm:text-base"
+              : "text-[12.5px] min-[390px]:text-[14px] sm:text-lg lg:text-[1.18rem]"
           }`}
           style={{ color: primary }}
         >
@@ -88,7 +91,7 @@ export function BrandLogo({ compact = false, inverted = false }: BrandLogoProps)
         </span>
         {!compact && (
           <span
-            className="mt-0.5 text-[10.5px] sm:text-[11px] font-semibold tracking-[0.09em] uppercase"
+            className="mt-0.5 text-[7.5px] min-[390px]:text-[8.5px] sm:text-[10.5px] font-semibold tracking-[0.06em] sm:tracking-[0.09em] uppercase whitespace-nowrap"
             style={{ color: subtext }}
           >
             {siteConfig.brand.tagline.en}

@@ -11,6 +11,7 @@ import {
   ArrowRight,
   CheckCircle2,
 } from "lucide-react";
+import { Reveal } from "@/components/Reveal";
 import { siteConfig } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -68,16 +69,16 @@ export default function AboutPage() {
   return (
     <div className="bg-ivory min-h-screen">
       {/* Editorial Hero */}
-      <section className="bg-white border-b border-linen py-14 sm:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+      <section className="bg-white border-b border-linen/80 section-space">
+        <div className="container-premium grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <div className="lg:col-span-6 space-y-5">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-terracotta">
+            <p className="eyebrow-label text-terracotta">
               About Children Place Ltd. · Est. {siteConfig.brand.foundedYear}
             </p>
-            <h1 className="font-serif text-4xl sm:text-5xl font-medium text-navy leading-tight">
+            <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-navy leading-[1.1] tracking-[-0.025em]">
               Where Threads Weave Stories &amp; Stitches Craft Dreams
             </h1>
-            <p className="text-sm sm:text-base leading-relaxed text-navy/80">
+            <p className="text-base sm:text-[17px] leading-[1.68] text-navy/85">
               In a world where threads weave stories and stitches craft dreams,{" "}
               <strong>Children Place Ltd.</strong> stands as a pioneer in
               crafting knit and woven children&apos;s apparel in Bangladesh. Our
@@ -85,7 +86,7 @@ export default function AboutPage() {
               essence of childhood joy while meeting the highest global
               compliance and quality standards.
             </p>
-            <p className="text-sm leading-relaxed text-navy/75">
+            <p className="text-sm sm:text-base leading-[1.68] text-navy/75">
               Backed by over 25–30 years of consistent growth, integrated ERP
               production planning, and a loyal, multi-skilled team of 1,239
               professionals, we serve leading international retail houses across
@@ -93,7 +94,7 @@ export default function AboutPage() {
             </p>
           </div>
           <div className="lg:col-span-6">
-            <div className="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-lg bg-oat">
+            <div className="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-lg border border-linen bg-oat">
               <Image
                 src={siteConfig.brandStoryTeaser.image}
                 alt="Children Place Ltd skilled apparel manufacturing atelier in Bangladesh"
@@ -107,156 +108,164 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Mission, Strengths & Vision (Directly from Brochure) */}
-      <section className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="rounded-3xl bg-white border border-linen border-t-4 border-t-terracotta p-7 space-y-3 shadow-2xs">
-            <div className="w-10 h-10 rounded-xl bg-[#FFF0ED] text-terracotta flex items-center justify-center">
-              <Compass className="w-5 h-5" aria-hidden="true" />
+      {/* Mission, Strengths & Vision — Single Navy/Terracotta Harmony */}
+      <section className="container-premium section-space">
+        <Reveal>
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div className="card-elevated p-7 sm:p-8 space-y-3.5">
+              <div className="w-11 h-11 rounded-xl bg-oat text-terracotta flex items-center justify-center">
+                <Compass className="w-5 h-5" aria-hidden="true" />
+              </div>
+              <h2 className="font-serif text-2xl font-semibold text-navy tracking-tight">
+                Our Mission
+              </h2>
+              <p className="text-[15px] leading-[1.68] text-navy/80">
+                To be a world-class manufacturer of high-quality Children&apos;s,
+                Men&apos;s, and Ladies&apos; apparel in Asia by delivering
+                unrivaled expertise, reliable on-time service, and a deeply
+                ingrained dedication to perfection in every garment.
+              </p>
             </div>
-            <h2 className="font-serif text-2xl font-medium text-navy">Our Mission</h2>
-            <p className="text-sm leading-relaxed text-navy/80">
-              To be a world-class manufacturer of high-quality Children&apos;s,
-              Men&apos;s, and Ladies&apos; apparel in Asia by delivering
-              unrivaled expertise, reliable on-time service, and a deeply
-              ingrained dedication to perfection in every garment.
-            </p>
-          </div>
 
-          <div className="rounded-3xl bg-white border border-linen border-t-4 border-t-sky p-7 space-y-3 shadow-2xs">
-            <div className="w-10 h-10 rounded-xl bg-[#EDF5FD] text-sky flex items-center justify-center">
-              <Sparkles className="w-5 h-5" aria-hidden="true" />
+            <div className="card-elevated p-7 sm:p-8 space-y-3.5">
+              <div className="w-11 h-11 rounded-xl bg-oat text-terracotta flex items-center justify-center">
+                <Sparkles className="w-5 h-5" aria-hidden="true" />
+              </div>
+              <h2 className="font-serif text-2xl font-semibold text-navy tracking-tight">
+                Our Strengths
+              </h2>
+              <ul className="space-y-2.5 text-[15px] text-navy/80 leading-relaxed">
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-sage shrink-0 mt-1" aria-hidden="true" />
+                  <span>Specialized in niche kids programmes, school wear, uniforms &amp; fast-fashion</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-sage shrink-0 mt-1" aria-hidden="true" />
+                  <span>Multi-skilled technical product development &amp; sample-making teams</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-sage shrink-0 mt-1" aria-hidden="true" />
+                  <span>Diverse knit &amp; woven range with loyal, experienced management</span>
+                </li>
+              </ul>
             </div>
-            <h2 className="font-serif text-2xl font-medium text-navy">Our Strengths</h2>
-            <ul className="space-y-2 text-sm text-navy/80">
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-sky shrink-0 mt-0.5" aria-hidden="true" />
-                <span>Specialized in niche kids programmes, school wear, uniforms &amp; fast-fashion</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-sky shrink-0 mt-0.5" aria-hidden="true" />
-                <span>Multi-skilled technical product development &amp; sample-making teams</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-sky shrink-0 mt-0.5" aria-hidden="true" />
-                <span>Diverse knit &amp; woven range with loyal, experienced management</span>
-              </li>
-            </ul>
-          </div>
 
-          <div className="rounded-3xl bg-white border border-linen border-t-4 border-t-sage p-7 space-y-3 shadow-2xs">
-            <div className="w-10 h-10 rounded-xl bg-[#E6F7F4] text-sage flex items-center justify-center">
-              <Eye className="w-5 h-5" aria-hidden="true" />
+            <div className="card-elevated p-7 sm:p-8 space-y-3.5">
+              <div className="w-11 h-11 rounded-xl bg-oat text-terracotta flex items-center justify-center">
+                <Eye className="w-5 h-5" aria-hidden="true" />
+              </div>
+              <h2 className="font-serif text-2xl font-semibold text-navy tracking-tight">
+                Our Vision
+              </h2>
+              <p className="text-[15px] leading-[1.68] text-navy/80">
+                To continue expanding alongside our global retail partners while
+                caring deeply for our workforce and community — keeping worker
+                welfare, environmental stewardship, and sustainability at the
+                forefront of our future.
+              </p>
             </div>
-            <h2 className="font-serif text-2xl font-medium text-navy">Our Vision</h2>
-            <p className="text-sm leading-relaxed text-navy/80">
-              To continue expanding alongside our global retail partners while
-              caring deeply for our workforce and community — keeping worker
-              welfare, environmental stewardship, and sustainability at the
-              forefront of our future.
-            </p>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* Official Company Profile Fact Sheet */}
-      <section className="py-16 bg-white border-y border-linen">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-8">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-sage mb-2">
-              Corporate Fact Sheet
-            </p>
-            <h2 className="font-serif text-3xl font-medium text-navy">
-              Company Profile at a Glance
-            </h2>
-          </div>
+      <section className="section-space bg-white border-y border-linen/80">
+        <div className="container-premium">
+          <Reveal>
+            <div className="max-w-4xl mx-auto">
+              <div className="mb-8">
+                <p className="eyebrow-label text-sage mb-2">
+                  Corporate Fact Sheet
+                </p>
+                <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-navy tracking-[-0.02em]">
+                  Company Profile at a Glance
+                </h2>
+              </div>
 
-          <div className="overflow-hidden rounded-3xl border border-linen">
-            <dl className="divide-y divide-linen bg-white">
-              {profileRows.map((row) => (
-                <div
-                  key={row.label}
-                  className="grid grid-cols-1 sm:grid-cols-12 gap-2 px-6 py-4 hover:bg-ivory/70"
-                >
-                  <dt className="sm:col-span-4 text-xs font-bold uppercase tracking-wider text-navy/65">
-                    {row.label}
-                  </dt>
-                  <dd className="sm:col-span-8 text-sm font-medium text-navy">
-                    {row.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+              <div className="overflow-hidden rounded-2xl border border-linen shadow-2xs">
+                <dl className="divide-y divide-linen bg-white">
+                  {profileRows.map((row) => (
+                    <div
+                      key={row.label}
+                      className="grid grid-cols-1 sm:grid-cols-12 gap-2 px-6 py-4.5 hover:bg-ivory/70 transition-colors"
+                    >
+                      <dt className="sm:col-span-4 text-xs font-bold uppercase tracking-wider text-navy/65">
+                        {row.label}
+                      </dt>
+                      <dd className="sm:col-span-8 text-sm sm:text-[15px] font-medium text-navy">
+                        {row.value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </div>
+          </Reveal>
         </div>
       </section>
 
       {/* Global Export Buyers & Board of Directors */}
-      <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        <div className="rounded-3xl bg-white border border-linen p-8 sm:p-10 space-y-5">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-terracotta inline-flex items-center gap-1.5">
-            <Award className="w-4 h-4" aria-hidden="true" />
-            <span>Global Customer Portfolio</span>
-          </p>
-          <h2 className="font-serif text-2xl sm:text-3xl font-medium text-navy">
-            International Retailers &amp; Brands We Manufacture For
-          </h2>
-          <div className="flex flex-wrap gap-2.5 pt-1">
-            {globalBuyers.map((buyer) => (
-              <span
-                key={buyer}
-                className="rounded-xl border border-linen bg-ivory px-4 py-2 text-xs sm:text-sm font-serif font-medium text-navy"
-              >
-                {buyer}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        <div className="rounded-3xl bg-white border border-linen p-8 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-          <div className="space-y-3">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-navy/55">
-              Board of Directors
+      <section className="container-premium section-space space-y-10">
+        <Reveal>
+          <div className="card-elevated p-8 sm:p-10 space-y-5">
+            <p className="eyebrow-label text-terracotta inline-flex items-center gap-1.5">
+              <Award className="w-4 h-4" aria-hidden="true" />
+              <span>Global Customer Portfolio</span>
             </p>
-            <h2 className="font-serif text-2xl sm:text-3xl font-medium text-navy">
-              Direct Leadership Accessibility
+            <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-navy tracking-tight">
+              International Retailers &amp; Brands We Manufacture For
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-              {siteConfig.brand.contact.leadershipEmails.map((leader) => (
-                <div
-                  key={leader.email}
-                  className="rounded-2xl bg-ivory border border-linen p-4"
+            <div className="flex flex-wrap gap-2.5 pt-1">
+              {globalBuyers.map((buyer) => (
+                <span
+                  key={buyer}
+                  className="rounded-xl border border-linen bg-ivory px-4 py-2 text-xs sm:text-sm font-serif font-medium text-navy"
                 >
-                  <p className="font-serif font-semibold text-navy">{leader.name}</p>
-                  <p className="text-xs text-navy/65">{leader.role.en}</p>
-                  <a
-                    href={`mailto:${leader.email}`}
-                    className="mt-1.5 inline-block text-xs font-semibold text-terracotta hover:underline"
-                  >
-                    {leader.email}
-                  </a>
-                </div>
+                  {buyer}
+                </span>
               ))}
             </div>
           </div>
+        </Reveal>
 
-          <div className="flex flex-wrap gap-3 shrink-0">
-            <Link
-              href="/factory"
-              className="inline-flex items-center gap-2 rounded-full bg-navy px-7 py-3.5 text-sm font-bold text-white hover:bg-sage transition-colors"
-            >
-              <Factory className="w-4 h-4" aria-hidden="true" />
-              <span>View Factory</span>
-            </Link>
-            <Link
-              href="/products"
-              className="inline-flex items-center gap-2 rounded-full border border-navy/25 px-7 py-3.5 text-sm font-semibold text-navy hover:border-navy transition-colors"
-            >
-              <span>View Products</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </Link>
+        <Reveal>
+          <div className="card-elevated p-8 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div className="space-y-3">
+              <p className="eyebrow-label text-navy/60">Board of Directors</p>
+              <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-navy tracking-tight">
+                Direct Leadership Accessibility
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                {siteConfig.brand.contact.leadershipEmails.map((leader) => (
+                  <div
+                    key={leader.email}
+                    className="rounded-2xl bg-ivory border border-linen p-4"
+                  >
+                    <p className="font-serif font-semibold text-navy">{leader.name}</p>
+                    <p className="text-xs text-navy/65">{leader.role.en}</p>
+                    <a
+                      href={`mailto:${leader.email}`}
+                      className="mt-1.5 inline-block text-xs font-semibold text-terracotta hover:underline"
+                    >
+                      {leader.email}
+                    </a>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-3 shrink-0">
+              <Link href="/factory" className="btn-primary">
+                <Factory className="w-4 h-4" aria-hidden="true" />
+                <span>View Factory</span>
+              </Link>
+              <Link href="/products" className="btn-secondary">
+                <span>View Products</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
-        </div>
+        </Reveal>
       </section>
     </div>
   );

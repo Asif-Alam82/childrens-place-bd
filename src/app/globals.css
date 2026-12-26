@@ -1,25 +1,26 @@
 @import "tailwindcss";
 
 :root {
-  --bg-ivory: #fffdf9;
-  --bg-oat: #f7f2e9;
+  --bg-ivory: #faf9f6;
+  --bg-oat: #f3eee5;
   --bg-surface: #ffffff;
-  --ink-navy: #183254;
-  --ink-navy-deep: #10233d;
-  --ink-body: #425366;
-  --ink-muted: #64748b;
+  --ink-navy: #162b46;
+  --ink-navy-deep: #0f1f34;
+  --ink-body: #3e4e60;
+  --ink-muted: #596878;
 
-  /* Vibrant, Classy Kidswear Palette */
-  --accent-terracotta: #ef5b44;
-  --accent-terracotta-dark: #d9462f;
-  --accent-sage: #1f9d8b;
-  --accent-sage-soft: #e6f7f4;
-  --accent-ochre: #f4b426;
-  --accent-sky: #3b82c4;
-  --accent-berry: #e05a7a;
-  --border-linen: #ece4d8;
-  --font-jakarta: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-fraunces: "Fraunces", Georgia, serif;
+  /* Refined International Brand Palette */
+  --accent-terracotta: #d44d37;
+  --accent-terracotta-dark: #b63d29;
+  --accent-sage: #1a8373;
+  --accent-sage-soft: #e9f5f2;
+  --accent-ochre: #e2a422;
+  --accent-sky: #2d70b3;
+  --accent-berry: #cf4a6a;
+  --border-linen: #e7e0d4;
+
+  --font-jakarta: "Plus Jakarta Sans", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+  --font-fraunces: "Fraunces", "Noto Sans Bengali", Georgia, serif;
 }
 
 @theme inline {
@@ -44,43 +45,165 @@ html {
   scroll-behavior: smooth;
   background-color: var(--bg-ivory);
   color: var(--ink-navy);
+  overflow-x: clip;
 }
 
 body {
   background-color: var(--bg-ivory);
   color: var(--ink-navy);
-  font-family: var(--font-jakarta), system-ui, sans-serif;
+  font-family: var(--font-jakarta);
+  font-size: 1rem;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
 }
 
 /* Signature 4-color Children Place brand ribbon */
 .brand-ribbon {
   background: linear-gradient(
     90deg,
-    #ef5b44 0%,
-    #ef5b44 25%,
-    #f4b426 25%,
-    #f4b426 50%,
-    #1f9d8b 50%,
-    #1f9d8b 75%,
-    #3b82c4 75%,
-    #3b82c4 100%
+    #d44d37 0%,
+    #d44d37 25%,
+    #e2a422 25%,
+    #e2a422 50%,
+    #1a8373 50%,
+    #1a8373 75%,
+    #2d70b3 75%,
+    #2d70b3 100%
   );
 }
 
+/* Consistent max-1200px container & generous vertical rhythm */
+.container-premium {
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .container-premium {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-premium {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.section-space {
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+
+@media (min-width: 768px) {
+  .section-space {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+}
+
+/* Subtle neutral tinted editorial surfaces (single calm tone) */
 .sunlit-surface {
-  background-color: #fff6ea;
-  background-image: radial-gradient(rgba(239, 91, 68, 0.06) 1px, transparent 0);
-  background-size: 22px 22px;
+  background-color: #faf6ef;
 }
 
 .mint-surface {
-  background-color: #eef9f7;
-  background-image: radial-gradient(rgba(31, 157, 139, 0.06) 1px, transparent 0);
-  background-size: 22px 22px;
+  background-color: #f3f9f7;
 }
 
+/* Elevated card surface with smooth gentle lift */
+.card-elevated {
+  border-radius: 1rem;
+  background-color: #ffffff;
+  border: 1px solid rgba(231, 224, 212, 0.9);
+  box-shadow:
+    0 1px 2px rgba(22, 43, 70, 0.04),
+    0 8px 24px -14px rgba(22, 43, 70, 0.09);
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 280ms ease;
+}
+
+.card-elevated:hover {
+  transform: translateY(-3px);
+  border-color: rgba(22, 43, 70, 0.16);
+  box-shadow:
+    0 4px 10px rgba(22, 43, 70, 0.06),
+    0 18px 36px -14px rgba(22, 43, 70, 0.14);
+}
+
+/* Consistent Primary & Secondary Button Tokens */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background-color: var(--ink-navy);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1;
+  padding: 0.9375rem 1.75rem;
+  box-shadow: 0 2px 8px -2px rgba(22, 43, 70, 0.25);
+  transition:
+    background-color 200ms ease,
+    transform 200ms ease,
+    box-shadow 200ms ease;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-terracotta);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -6px rgba(212, 77, 55, 0.4);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  color: var(--ink-navy);
+  border: 1px solid rgba(22, 43, 70, 0.2);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1;
+  padding: 0.9375rem 1.75rem;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    transform 200ms ease;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background-color: var(--bg-oat);
+  border-color: rgba(22, 43, 70, 0.42);
+  transform: translateY(-1px);
+}
+
+/* Eyebrow label styling with WCAG AA contrast */
+.eyebrow-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+/* Smooth Marquee */
 @keyframes marquee-scroll {
   0% {
     transform: translateX(0);
@@ -93,17 +216,18 @@ body {
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marquee-scroll 28s linear infinite;
+  animation: marquee-scroll 34s linear infinite;
 }
 
 .animate-marquee:hover {
   animation-play-state: paused;
 }
 
+/* Subtle Hero & Scroll Reveal Motion */
 @keyframes fade-up {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -112,14 +236,55 @@ body {
 }
 
 .animate-fade-up {
-  animation: fade-up 0.45s ease-out both;
+  animation: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 550ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Accessible visible focus rings */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
   outline: 2px solid var(--accent-terracotta);
-  outline-offset: 2px;
+  outline-offset: 3px;
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none;
+  }
+  .animate-fade-up {
+    animation: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .card-elevated,
+  .card-elevated:hover,
+  .btn-primary,
+  .btn-primary:hover,
+  .btn-secondary,
+  .btn-secondary:hover {
+    transition: none;
+    transform: none;
+  }
 }

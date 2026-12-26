@@ -55,16 +55,16 @@ function ContactFormInner() {
   };
 
   return (
-    <div className="bg-ivory min-h-screen py-12 sm:py-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mb-10">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-terracotta mb-2">
+    <div className="bg-ivory min-h-screen section-space">
+      <div className="container-premium">
+        <div className="max-w-2xl mb-10 md:mb-12">
+          <p className="eyebrow-label text-terracotta mb-2.5">
             Export &amp; Buyer Merchandising Desk
           </p>
-          <h1 className="font-serif text-3xl sm:text-5xl font-medium text-navy">
+          <h1 className="font-serif text-3xl sm:text-5xl font-semibold text-navy tracking-[-0.025em] leading-[1.1]">
             Contact Children Place Ltd.
           </h1>
-          <p className="mt-3 text-sm sm:text-base text-navy/75 leading-relaxed">
+          <p className="mt-3.5 text-base sm:text-[17px] text-navy/80 leading-[1.68]">
             Connect directly with our directors and merchandising team for
             sample development, capacity booking, FOB quotations, or compliance
             audit visits in Bangladesh.
@@ -73,17 +73,17 @@ function ContactFormInner() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* LEFT: Leadership & Factory Office */}
-          <div className="lg:col-span-5 space-y-5">
-            <div className="rounded-3xl bg-white border border-linen p-6 sm:p-7 space-y-5">
-              <h2 className="font-serif text-xl font-medium text-navy inline-flex items-center gap-2">
+          <div className="lg:col-span-5">
+            <div className="card-elevated p-6 sm:p-8 space-y-5">
+              <h2 className="font-serif text-xl font-semibold text-navy inline-flex items-center gap-2">
                 <Building2 className="w-5 h-5 text-terracotta" aria-hidden="true" />
                 <span>Board of Directors</span>
               </h2>
-              <div className="space-y-4">
+              <div className="space-y-3.5">
                 {siteConfig.brand.contact.leadershipEmails.map((leader) => (
                   <div
                     key={leader.email}
-                    className="rounded-2xl bg-ivory border border-linen p-4"
+                    className="rounded-xl bg-ivory border border-linen p-4"
                   >
                     <p className="font-serif font-semibold text-navy text-base">
                       {leader.name}
@@ -100,20 +100,20 @@ function ContactFormInner() {
                 ))}
               </div>
 
-              <ul className="space-y-3 pt-2 border-t border-linen text-sm text-navy/80">
+              <ul className="space-y-3 pt-3 border-t border-linen text-sm text-navy/80">
                 <li className="flex items-start gap-2.5">
-                  <MapPin className="w-4 h-4 text-sage shrink-0 mt-1" aria-hidden="true" />
+                  <MapPin className="w-4 h-4 text-navy/65 shrink-0 mt-1" aria-hidden="true" />
                   <span>
                     Dhaka, Bangladesh (Port-Accessible Knit &amp; Woven
                     Manufacturing Facility)
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <Clock className="w-4 h-4 text-sky shrink-0 mt-1" aria-hidden="true" />
+                  <Clock className="w-4 h-4 text-navy/65 shrink-0 mt-1" aria-hidden="true" />
                   <span>Saturday – Thursday · 9:00 AM – 6:00 PM (BST / GMT+6)</span>
                 </li>
                 <li className="flex items-start gap-2.5 text-xs text-navy/65">
-                  <ShieldCheck className="w-4 h-4 text-ochre shrink-0 mt-0.5" aria-hidden="true" />
+                  <ShieldCheck className="w-4 h-4 text-sage shrink-0 mt-0.5" aria-hidden="true" />
                   <span>
                     Trade License: {siteConfig.brand.tradeLicense} · VAT:{" "}
                     {siteConfig.brand.vatNumber} · TIN: {siteConfig.brand.tinNumber}
@@ -128,7 +128,7 @@ function ContactFormInner() {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] py-3 px-5 text-sm font-bold text-white hover:bg-[#1EB956] transition-colors"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#1E9E52] py-3.5 px-5 text-sm font-semibold text-white hover:bg-[#198746] transition-colors shadow-xs"
               >
                 <MessageCircle className="w-4 h-4" aria-hidden="true" />
                 <span>WhatsApp Export Desk</span>
@@ -137,16 +137,16 @@ function ContactFormInner() {
           </div>
 
           {/* RIGHT: B2B Quote / Sample Request Form */}
-          <div className="lg:col-span-7 rounded-3xl bg-white border border-linen p-6 sm:p-9">
+          <div className="lg:col-span-7 card-elevated p-6 sm:p-9">
             {submitted ? (
               <div className="py-12 text-center space-y-3">
-                <div className="w-15 h-15 rounded-full bg-[#E6F7F4] text-sage mx-auto flex items-center justify-center">
+                <div className="w-15 h-15 rounded-full bg-sage-soft text-sage mx-auto flex items-center justify-center">
                   <CheckCircle2 className="w-8 h-8" aria-hidden="true" />
                 </div>
-                <h2 className="font-serif text-2xl font-medium text-navy">
+                <h2 className="font-serif text-2xl font-semibold text-navy">
                   Business Inquiry Received
                 </h2>
-                <p className="text-sm text-navy/75 max-w-md mx-auto">
+                <p className="text-base text-navy/75 max-w-md mx-auto">
                   Thank you, <strong>{name}</strong> ({company}). Our
                   merchandising team will respond to <strong>{email}</strong>{" "}
                   within 1 business day.
@@ -154,7 +154,7 @@ function ContactFormInner() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} noValidate className="space-y-5">
-                <h2 className="font-serif text-2xl font-medium text-navy">
+                <h2 className="font-serif text-2xl font-semibold text-navy tracking-tight">
                   Request Sample, Capacity or FOB Quote
                 </h2>
 
@@ -169,9 +169,9 @@ function ContactFormInner() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Full name"
-                      className="w-full rounded-xl border border-linen bg-ivory px-4 py-3 text-sm text-navy"
+                      className="w-full rounded-xl border border-linen bg-ivory px-4 py-3 text-sm text-navy focus:bg-white focus:border-navy transition-colors"
                     />
-                    {errors.name && <p className="mt-1 text-xs text-terracotta">{errors.name}</p>}
+                    {errors.name && <p className="mt-1 text-xs text-terracotta font-medium">{errors.name}</p>}
                   </div>
                   <div>
                     <label htmlFor="b2b-company" className="block text-xs font-bold text-navy mb-1.5">
@@ -183,10 +183,10 @@ function ContactFormInner() {
                       value={company}
                       onChange={(e) => setCompany(e.target.value)}
                       placeholder="e.g., Global Apparel Group"
-                      className="w-full rounded-xl border border-linen bg-ivory px-4 py-3 text-sm text-navy"
+                      className="w-full rounded-xl border border-linen bg-ivory px-4 py-3 text-sm text-navy focus:bg-white focus:border-navy transition-colors"
                     />
                     {errors.company && (
-                      <p className="mt-1 text-xs text-terracotta">{errors.company}</p>
+                      <p className="mt-1 text-xs text-terracotta font-medium">{errors.company}</p>
                     )}
                   </div>
                 </div>
@@ -202,9 +202,9 @@ function ContactFormInner() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="buyer@company.com"
-                      className="w-full rounded-xl border border-linen bg-ivory px-4 py-3 text-sm text-navy"
+                      className="w-full rounded-xl border border-linen bg-ivory px-4 py-3 text-sm text-navy focus:bg-white focus:border-navy transition-colors"
                     />
-                    {errors.email && <p className="mt-1 text-xs text-terracotta">{errors.email}</p>}
+                    {errors.email && <p className="mt-1 text-xs text-terracotta font-medium">{errors.email}</p>}
                   </div>
                   <div>
                     <label htmlFor="b2b-market" className="block text-xs font-bold text-navy mb-1.5">
@@ -214,7 +214,7 @@ function ContactFormInner() {
                       id="b2b-market"
                       value={market}
                       onChange={(e) => setMarket(e.target.value)}
-                      className="w-full rounded-xl border border-linen bg-ivory px-4 py-3 text-sm text-navy"
+                      className="w-full rounded-xl border border-linen bg-ivory px-4 py-3 text-sm text-navy focus:bg-white focus:border-navy transition-colors"
                     >
                       <option>USA / North America</option>
                       <option>Europe / UK</option>
@@ -234,7 +234,7 @@ function ContactFormInner() {
                       type="text"
                       value={inquiryType}
                       onChange={(e) => setInquiryType(e.target.value)}
-                      className="w-full rounded-xl border border-linen bg-ivory px-4 py-3 text-sm text-navy"
+                      className="w-full rounded-xl border border-linen bg-ivory px-4 py-3 text-sm text-navy focus:bg-white focus:border-navy transition-colors"
                     />
                   </div>
                   <div>
@@ -245,7 +245,7 @@ function ContactFormInner() {
                       id="b2b-qty"
                       value={quantity}
                       onChange={(e) => setQuantity(e.target.value)}
-                      className="w-full rounded-xl border border-linen bg-ivory px-4 py-3 text-sm text-navy"
+                      className="w-full rounded-xl border border-linen bg-ivory px-4 py-3 text-sm text-navy focus:bg-white focus:border-navy transition-colors"
                     >
                       <option>Sample Development First</option>
                       <option>2,000 – 5,000 pcs</option>
@@ -265,17 +265,14 @@ function ContactFormInner() {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Share garment types (knit/woven sets, outerwear, infantwear), target fabric GSM, embellishment needs, and shipping window..."
-                    className="w-full rounded-xl border border-linen bg-ivory px-4 py-3 text-sm text-navy"
+                    className="w-full rounded-xl border border-linen bg-ivory px-4 py-3 text-sm text-navy focus:bg-white focus:border-navy transition-colors"
                   />
                   {errors.message && (
-                    <p className="mt-1 text-xs text-terracotta">{errors.message}</p>
+                    <p className="mt-1 text-xs text-terracotta font-medium">{errors.message}</p>
                   )}
                 </div>
 
-                <button
-                  type="submit"
-                  className="rounded-full bg-navy px-8 py-3.5 text-sm font-bold text-white hover:bg-terracotta transition-colors cursor-pointer shadow-sm"
-                >
+                <button type="submit" className="btn-primary">
                   Submit Business Inquiry
                 </button>
               </form>

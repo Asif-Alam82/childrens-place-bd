@@ -13,11 +13,13 @@ import {
   ZoomIn,
   X,
   Mail,
+  Check,
 } from "lucide-react";
 import type { Product } from "@/types/store";
 import { siteConfig, sizeGuideGroups } from "@/lib/data";
 import { buildWhatsAppUrl } from "@/lib/format";
 import { ProductCard } from "@/components/ProductCard";
+import { Reveal } from "@/components/Reveal";
 
 interface ProductDetailClientProps {
   product: Product;
@@ -34,12 +36,11 @@ export function ProductDetailClient({
   const [selectedColor, setSelectedColor] = useState(
     product.colors[0]?.name ?? "Custom Buyer Colorway"
   );
+  const [selectedSize, setSelectedSize] = useState(product.sizes[0] ?? "");
   const [sizeModalOpen, setSizeModalOpen] = useState(false);
   const [activeSizeTab, setActiveSizeTab] = useState(
     product.ageGroups[0] ?? "2-5Y"
   );
-
-  const activeImage = product.images[activeImageIdx] ?? product.images[0];
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!isZoomed) return;
@@ -54,7 +55,9 @@ export function ProductDetailClient({
     `I would like to request sample details / FOB quote for:`,
     `• Style: ${product.name.en} (Ref: ${product.sku})`,
     `• Reference Colorway: ${selectedColor}`,
-    `• Size Grading: ${product.sizes.join(", ")}`,
+    `• Size Grading: ${product.sizes.join(", ")}${
+      selectedSize ? ` (Sample Size: ${selectedSize})` : ""
+    }`,
   ].join("\n");
 
   const whatsappHref = buildWhatsAppUrl(
@@ -68,9 +71,12 @@ export function ProductDetailClient({
   return (
     <div className="bg-ivory min-h-screen">
       {/* Breadcrumb */}
-      <div className="bg-white border-b border-linen">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs text-navy/60">
+      <div className="bg-white border-b border-linen/80">
+        <div className="container-premium py-4">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-navy/65"
+          >
             <Link href="/" className="hover:text-navy transition-colors">
               Home
             </Link>
@@ -84,10 +90,10 @@ export function ProductDetailClient({
         </div>
       </div>
 
-      {/* Style Specification Sheet */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-16">
+      {/* Style Specification Sheet — Premium Gallery + Sticky Desktop Info Panel */}
+      <section className="container-premium section-space">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          {/* LEFT: Zoomable Garment Gallery */}
+          {/* LEFT: Framed Gallery with Smooth Crossfade Swap & Clean Thumbnails */}
           <div className="lg:col-span-6 space-y-4">
             <div
               onMouseEnter={() => setIsZoomed(true)}
@@ -103,81 +109,98 @@ export function ProductDetailClient({
                 }
               }}
               aria-label={isZoomed ? "Zoom out garment photo" : "Zoom in garment photo"}
-              className="relative aspect-[3/4] w-full rounded-3xl overflow-hidden bg-oat border border-linen cursor-zoom-in shadow-sm select-none"
+              className="relative aspect-[3/4] w-full rounded-2xl overflow-hidden bg-white p-2 border border-linen shadow-[0_12px_36px_-18px_rgba(22,43,70,0.18)] cursor-zoom-in select-none"
             >
-              <Image
-                src={activeImage.src}
-                alt={activeImage.alt}
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                style={{
-                  transformOrigin: zoomOrigin,
-                  transform: isZoomed ? "scale(1.85)" : "scale(1)",
-                }}
-                className="object-cover transition-transform duration-200 ease-out"
-              />
-              <span className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full bg-white/90 backdrop-blur-xs px-3 py-1.5 text-[11px] font-semibold text-navy shadow-xs pointer-events-none">
-                <ZoomIn className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>{isZoomed ? "Click to reset" : "Hover or tap to inspect"}</span>
-              </span>
+              <div className="relative w-full h-full rounded-xl overflow-hidden bg-oat">
+                {product.images.map((img, idx) => (
+                  <Image
+                    key={img.src + idx}
+                    src={img.src}
+                    alt={img.alt}
+                    fill
+                    priority={idx === 0}
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    style={
+                      idx === activeImageIdx
+                        ? {
+                            transformOrigin: zoomOrigin,
+                            transform: isZoomed ? "scale(1.85)" : "scale(1)",
+                          }
+                        : undefined
+                    }
+                    className={`object-cover transition-all duration-300 ease-out ${
+                      idx === activeImageIdx
+                        ? "opacity-100"
+                        : "opacity-0 pointer-events-none"
+                    }`}
+                  />
+                ))}
+                <span className="absolute bottom-3.5 right-3.5 inline-flex items-center gap-1.5 rounded-full bg-white/95 backdrop-blur-xs border border-linen/80 px-3.5 py-1.5 text-[11px] font-semibold text-navy shadow-xs pointer-events-none">
+                  <ZoomIn className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>{isZoomed ? "Click to reset" : "Hover or tap to inspect"}</span>
+                </span>
+              </div>
             </div>
 
             {product.images.length > 1 && (
-              <div className="flex items-center gap-3">
-                {product.images.map((img, idx) => (
-                  <button
-                    key={img.src + idx}
-                    type="button"
-                    onClick={() => {
-                      setActiveImageIdx(idx);
-                      setIsZoomed(false);
-                    }}
-                    aria-label={`View photo ${idx + 1}`}
-                    aria-current={idx === activeImageIdx}
-                    className={`relative w-20 aspect-[3/4] rounded-xl overflow-hidden border-2 transition-all cursor-pointer ${
-                      idx === activeImageIdx
-                        ? "border-navy shadow-sm"
-                        : "border-transparent opacity-70 hover:opacity-100"
-                    }`}
-                  >
-                    <Image
-                      src={img.src}
-                      alt={img.alt}
-                      fill
-                      sizes="80px"
-                      className="object-cover"
-                    />
-                  </button>
-                ))}
+              <div className="flex items-center gap-3 pt-1">
+                {product.images.map((img, idx) => {
+                  const isActive = idx === activeImageIdx;
+                  return (
+                    <button
+                      key={img.src + idx}
+                      type="button"
+                      onClick={() => {
+                        setActiveImageIdx(idx);
+                        setIsZoomed(false);
+                      }}
+                      aria-label={`View photo ${idx + 1}`}
+                      aria-current={isActive ? "true" : undefined}
+                      className={`relative w-20 sm:w-22 aspect-[3/4] rounded-xl overflow-hidden bg-oat transition-all cursor-pointer ${
+                        isActive
+                          ? "ring-2 ring-navy ring-offset-2 ring-offset-ivory shadow-sm opacity-100"
+                          : "border border-linen opacity-65 hover:opacity-100"
+                      }`}
+                    >
+                      <Image
+                        src={img.src}
+                        alt={img.alt}
+                        fill
+                        loading="lazy"
+                        sizes="88px"
+                        className="object-cover"
+                      />
+                    </button>
+                  );
+                })}
               </div>
             )}
           </div>
 
-          {/* RIGHT: B2B Garment Tech & Manufacturing Specs (ZERO Pricing) */}
-          <div className="lg:col-span-6 space-y-6">
+          {/* RIGHT: Sticky Desktop Info Panel */}
+          <div className="lg:col-span-6 lg:sticky lg:top-28 space-y-6">
             <div>
-              <div className="flex flex-wrap items-center gap-2.5 mb-2.5">
-                <span className="rounded-full bg-oat px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-terracotta">
+              <div className="flex flex-wrap items-center gap-2.5 mb-3">
+                <span className="rounded-full bg-white border border-linen px-3.5 py-1 text-xs font-bold uppercase tracking-[0.14em] text-terracotta">
                   Style Ref: {product.sku}
                 </span>
-                <span className="rounded-full bg-[#E6F7F4] text-[#146B5E] px-3 py-1 text-xs font-bold">
+                <span className="rounded-full bg-sage-soft text-[#116457] px-3.5 py-1 text-xs font-bold">
                   OEM / ODM Private Label Ready
                 </span>
               </div>
 
-              <h1 className="font-serif text-3xl sm:text-4xl font-medium text-navy leading-tight">
+              <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-navy leading-[1.12] tracking-[-0.02em]">
                 {product.name.en}
               </h1>
 
-              <p className="mt-4 text-sm sm:text-base leading-relaxed text-navy/80">
+              <p className="mt-4 text-base sm:text-[17px] leading-[1.68] text-navy/80">
                 {product.description.en}
               </p>
             </div>
 
-            {/* Reference Colorways */}
-            <div className="pt-4 border-t border-linen">
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-navy mb-3">
+            {/* Colorway Selector with Clear Selected / Unselected States */}
+            <div className="pt-5 border-t border-linen">
+              <p className="eyebrow-label text-navy mb-3">
                 Reference Colorways:{" "}
                 <span className="font-semibold normal-case tracking-normal text-navy/75">
                   {selectedColor} (Custom Pantone / Yarn-Dye Available)
@@ -192,16 +215,22 @@ export function ProductDetailClient({
                       type="button"
                       onClick={() => setSelectedColor(c.name)}
                       aria-pressed={active}
-                      className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer ${
+                      className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-all cursor-pointer ${
                         active
-                          ? "border-navy bg-oat text-navy shadow-2xs"
-                          : "border-linen bg-white text-navy/75 hover:border-navy/40"
+                          ? "border-navy bg-navy text-white shadow-xs"
+                          : "border-linen bg-white text-navy/80 hover:border-navy/45 hover:bg-oat/50"
                       }`}
                     >
                       <span
-                        className="w-4 h-4 rounded-full border border-navy/20"
+                        className={`w-4 h-4 rounded-full border shrink-0 flex items-center justify-center ${
+                          active ? "border-white/80" : "border-navy/25"
+                        }`}
                         style={{ backgroundColor: c.hex }}
-                      />
+                      >
+                        {active && (
+                          <Check className="w-2.5 h-2.5 text-white drop-shadow-xs" aria-hidden="true" />
+                        )}
+                      </span>
                       <span>{c.name}</span>
                     </button>
                   );
@@ -209,10 +238,10 @@ export function ProductDetailClient({
               </div>
             </div>
 
-            {/* Available Size Grading */}
+            {/* Size Selector with Crisp Selected / Unselected States */}
             <div>
-              <div className="flex items-center justify-between mb-3">
-                <span className="text-xs font-bold uppercase tracking-[0.14em] text-navy">
+              <div className="flex items-center justify-between gap-3 mb-3">
+                <span className="eyebrow-label text-navy">
                   Standard Export Size Grading
                 </span>
                 <button
@@ -225,58 +254,68 @@ export function ProductDetailClient({
                   <span>Measurement Chart (cm)</span>
                 </button>
               </div>
-              <div className="flex flex-wrap gap-2">
-                {product.sizes.map((sz) => (
-                  <span
-                    key={sz}
-                    className="rounded-xl border border-linen bg-white px-3.5 py-2 text-xs font-bold text-navy"
-                  >
-                    {sz}
-                  </span>
-                ))}
+              <div className="flex flex-wrap gap-2" role="group" aria-label="Select reference sample size">
+                {product.sizes.map((sz) => {
+                  const active = selectedSize === sz;
+                  return (
+                    <button
+                      key={sz}
+                      type="button"
+                      onClick={() => setSelectedSize(sz)}
+                      aria-pressed={active}
+                      className={`min-w-[68px] rounded-xl border px-3.5 py-2.5 text-xs font-bold transition-all cursor-pointer ${
+                        active
+                          ? "border-navy bg-navy text-white shadow-xs"
+                          : "border-linen bg-white text-navy/85 hover:border-navy/45 hover:bg-oat/50"
+                      }`}
+                    >
+                      {sz}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
             {/* Technical Specifications Card */}
-            <div className="rounded-2xl bg-white border border-linen p-5 sm:p-6 space-y-4">
+            <div className="rounded-2xl bg-white border border-linen p-5 sm:p-6 space-y-4 shadow-2xs">
               <div>
-                <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-navy">
+                <h2 className="eyebrow-label text-navy">
                   Fabric &amp; Construction
                 </h2>
-                <p className="mt-1 text-sm text-navy/80 leading-relaxed">
+                <p className="mt-1.5 text-sm sm:text-[15px] text-navy/80 leading-relaxed">
                   {product.fabric.en}
                 </p>
               </div>
-              <div className="pt-3 border-t border-linen/70">
-                <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-navy">
+              <div className="pt-3.5 border-t border-linen/70">
+                <h2 className="eyebrow-label text-navy">
                   Wash &amp; Garment Care Standard
                 </h2>
-                <p className="mt-1 text-sm text-navy/80 leading-relaxed">
+                <p className="mt-1.5 text-sm sm:text-[15px] text-navy/80 leading-relaxed">
                   {product.care.en}
                 </p>
               </div>
-              <div className="pt-3 border-t border-linen/70 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <div className="pt-3.5 border-t border-linen/70 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-medium text-navy/85">
                 <div className="flex items-start gap-2">
                   <ShieldCheck className="w-4 h-4 text-sage shrink-0 mt-0.5" aria-hidden="true" />
                   <span>100% metal-checked &amp; needle-safe</span>
                 </div>
                 <div className="flex items-start gap-2">
-                  <Scissors className="w-4 h-4 text-terracotta shrink-0 mt-0.5" aria-hidden="true" />
+                  <Scissors className="w-4 h-4 text-sage shrink-0 mt-0.5" aria-hidden="true" />
                   <span>In-house embroidery, print &amp; AOP</span>
                 </div>
                 <div className="flex items-start gap-2">
-                  <Layers className="w-4 h-4 text-sky shrink-0 mt-0.5" aria-hidden="true" />
+                  <Layers className="w-4 h-4 text-sage shrink-0 mt-0.5" aria-hidden="true" />
                   <span>Custom buyer tech-packs &amp; labels</span>
                 </div>
               </div>
             </div>
 
-            {/* B2B Inquiry CTAs (No Cart / No Price) */}
+            {/* B2B Inquiry CTAs */}
             <div className="space-y-3 pt-1">
               <Link
                 href={`/contact?style=${encodeURIComponent(product.sku)}`}
                 id="pdp-request-quote"
-                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-navy py-3.5 px-6 text-sm font-bold text-white hover:bg-terracotta transition-colors shadow-sm"
+                className="btn-primary w-full"
               >
                 <Mail className="w-4 h-4" aria-hidden="true" />
                 <span>Request Sample / FOB Quote</span>
@@ -287,7 +326,7 @@ export function ProductDetailClient({
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 rounded-full border border-[#25D366] bg-[#EFFCF3] py-3.5 px-6 text-sm font-bold text-[#127A39] hover:bg-[#25D366] hover:text-white transition-colors"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-full border border-[#1E9E52]/40 bg-[#F2FBF5] py-3.5 px-6 text-sm font-semibold text-[#116E37] hover:bg-[#1E9E52] hover:text-white transition-colors"
               >
                 <MessageCircle className="w-4 h-4" aria-hidden="true" />
                 <span>Inquire on WhatsApp Export Desk</span>
@@ -298,29 +337,31 @@ export function ProductDetailClient({
       </section>
 
       {/* Related Styles */}
-      <section className="py-16 bg-white border-t border-linen">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-end justify-between gap-4 mb-8">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-terracotta mb-1.5">
-                More Export Samples
-              </p>
-              <h2 className="font-serif text-2xl sm:text-3xl font-medium text-navy">
-                Related Styles in Our Portfolio
-              </h2>
+      <section className="section-space bg-white border-t border-linen/80">
+        <div className="container-premium">
+          <Reveal>
+            <div className="flex items-end justify-between gap-4 mb-10">
+              <div>
+                <p className="eyebrow-label text-terracotta mb-2">
+                  More Export Samples
+                </p>
+                <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-navy tracking-tight">
+                  Related Styles in Our Portfolio
+                </h2>
+              </div>
+              <Link
+                href="/products"
+                className="text-xs sm:text-sm font-semibold text-navy hover:text-terracotta transition-colors"
+              >
+                View all styles →
+              </Link>
             </div>
-            <Link
-              href="/products"
-              className="text-xs sm:text-sm font-semibold text-navy hover:text-terracotta transition-colors"
-            >
-              View all styles →
-            </Link>
-          </div>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-            {relatedProducts.map((rel) => (
-              <ProductCard key={rel.id} product={rel} />
-            ))}
-          </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+              {relatedProducts.map((rel) => (
+                <ProductCard key={rel.id} product={rel} />
+              ))}
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -333,16 +374,16 @@ export function ProductDetailClient({
           className="fixed inset-0 z-50 flex items-center justify-center p-4"
         >
           <div
-            className="fixed inset-0 bg-navy-deep/50 backdrop-blur-xs"
+            className="fixed inset-0 bg-navy-deep/55 backdrop-blur-xs"
             onClick={() => setSizeModalOpen(false)}
           />
-          <div className="relative z-10 w-full max-w-2xl rounded-3xl bg-white border border-linen p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+          <div className="relative z-10 w-full max-w-2xl rounded-2xl bg-white border border-linen p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
             <div className="flex items-start justify-between gap-4 pb-4 border-b border-linen">
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.16em] text-terracotta">
+                <p className="eyebrow-label text-terracotta">
                   Standard Export Grading
                 </p>
-                <h2 className="font-serif text-2xl font-medium text-navy mt-1">
+                <h2 className="font-serif text-2xl font-semibold text-navy mt-1">
                   Kids Measurement Guide (Age &amp; cm)
                 </h2>
               </div>
@@ -362,10 +403,10 @@ export function ProductDetailClient({
                   key={group.id}
                   type="button"
                   onClick={() => setActiveSizeTab(group.id)}
-                  className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
+                  className={`rounded-full px-4 py-2 text-xs font-semibold transition-colors cursor-pointer ${
                     activeSizeTab === group.id
                       ? "bg-navy text-white"
-                      : "bg-ivory border border-linen text-navy/75 hover:bg-oat"
+                      : "bg-ivory border border-linen text-navy/80 hover:bg-oat"
                   }`}
                 >
                   {group.label}
@@ -398,7 +439,7 @@ export function ProductDetailClient({
               </table>
             </div>
 
-            <p className="mt-4 text-xs text-navy/65">
+            <p className="mt-4 text-xs text-navy/70">
               Custom USA, EU, UK, and Japan buyer measurement specs are graded
               accurately by our technical product development team.
             </p>

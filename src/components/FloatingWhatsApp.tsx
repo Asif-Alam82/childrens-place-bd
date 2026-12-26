@@ -18,10 +18,14 @@ export function FloatingWhatsApp() {
       rel="noopener noreferrer"
       aria-label="Connect with Children Place Ltd. Export Desk on WhatsApp"
       title="Export & Buyer Desk on WhatsApp"
-      className="group fixed bottom-5 right-5 z-50 inline-flex items-center justify-center w-13 h-13 rounded-full bg-[#25D366] text-white shadow-lg hover:bg-[#1EB956] hover:scale-105 active:scale-95 transition-all"
+      style={{
+        bottom: "max(1rem, env(safe-area-inset-bottom))",
+        right: "max(1rem, env(safe-area-inset-right))",
+      }}
+      className="group fixed z-40 inline-flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#1E9E52] text-white shadow-[0_6px_20px_-4px_rgba(22,43,70,0.3)] ring-2 ring-white/80 hover:bg-[#198746] hover:scale-105 active:scale-95 transition-all"
     >
-      <MessageCircle className="w-6 h-6 fill-white/15" aria-hidden="true" />
-      <span className="pointer-events-none absolute right-15 whitespace-nowrap rounded-full bg-navy px-3.5 py-1.5 text-xs font-semibold text-white opacity-0 shadow-md transition-opacity group-hover:opacity-100">
+      <MessageCircle className="w-5 h-5" aria-hidden="true" />
+      <span className="pointer-events-none hidden sm:inline-block absolute right-14 whitespace-nowrap rounded-full bg-navy px-3.5 py-1.5 text-xs font-semibold text-white opacity-0 shadow-md transition-opacity group-hover:opacity-100">
         Export Desk WhatsApp
       </span>
     </a>

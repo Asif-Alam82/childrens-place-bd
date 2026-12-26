@@ -10,65 +10,52 @@ interface ProductCardProps {
   product: Product;
 }
 
-const PROGRAMME_TAG: Record<string, { label: string; className: string }> = {
-  baby: {
-    label: "Baby Programme",
-    className: "bg-[#E6F7F4] text-[#146B5E]",
-  },
-  boys: {
-    label: "Boys' Programme",
-    className: "bg-[#EDF5FD] text-[#1F5C99]",
-  },
-  girls: {
-    label: "Girls' Programme",
-    className: "bg-[#FDF0F3] text-[#B83B5E]",
-  },
-  accessories: {
-    label: "Sets & Accessories",
-    className: "bg-[#FFF5E6] text-[#9E6208]",
-  },
+const PROGRAMME_TAG: Record<string, string> = {
+  baby: "Baby Programme",
+  boys: "Boys' Programme",
+  girls: "Girls' Programme",
+  accessories: "Sets & Accessories",
 };
 
 export function ProductCard({ product }: ProductCardProps) {
   const primaryImage = product.images[0];
-  const tag = PROGRAMME_TAG[product.category] ?? PROGRAMME_TAG.boys;
+  const tagLabel = PROGRAMME_TAG[product.category] ?? "Boys' Programme";
 
   return (
-    <article className="group flex flex-col bg-white rounded-2xl border border-linen/90 overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5">
-      {/* Garment Portrait */}
+    <article className="group card-elevated flex flex-col overflow-hidden">
+      {/* Consistent 3:4 Portrait Canvas with Slow Hover Zoom */}
       <div className="relative aspect-[3/4] w-full overflow-hidden bg-oat">
         <Link
           href={`/product/${product.slug}`}
-          className="relative block w-full h-full"
+          className="relative block w-full h-full focus-visible:outline-offset-[-3px]"
         >
           <Image
             src={primaryImage.src}
             alt={primaryImage.alt}
             fill
-            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+            loading="lazy"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
             className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
           />
         </Link>
 
-        {/* Category Programme Pill */}
-        <span
-          className={`absolute top-3 left-3 rounded-full px-3 py-1 text-[10.5px] font-bold uppercase tracking-wider shadow-2xs pointer-events-none ${tag.className}`}
-        >
-          {tag.label}
+        {/* Clean High-Contrast Programme Tag */}
+        <span className="absolute top-3 left-3 rounded-full bg-white/95 backdrop-blur-xs border border-linen/80 px-3 py-1 text-[10.5px] font-bold uppercase tracking-wider text-navy shadow-2xs pointer-events-none">
+          {tagLabel}
         </span>
 
-        {/* Hover Style Spec CTA */}
+        {/* Refined Style Spec Pill */}
         <Link
           href={`/product/${product.slug}`}
-          className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-white/95 px-3.5 py-2 text-xs font-bold text-navy shadow-md transition-all group-hover:bg-navy group-hover:text-white"
+          className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-white/95 backdrop-blur-xs px-3.5 py-2 text-xs font-semibold text-navy shadow-sm transition-all duration-200 group-hover:bg-navy group-hover:text-white"
         >
           <span>Style Spec</span>
           <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
         </Link>
       </div>
 
-      {/* B2B Garment Specification Summary (Zero Retail Pricing) */}
-      <div className="flex flex-1 flex-col p-4">
+      {/* Consistently Aligned Metadata, 2-Line Clamped Title & Spec Footer */}
+      <div className="flex flex-1 flex-col p-4 sm:p-5">
         <div className="flex items-center justify-between gap-2 mb-2">
           <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-terracotta">
             {product.sku}
@@ -78,7 +65,7 @@ export function ProductCard({ product }: ProductCardProps) {
               <span
                 key={c.name}
                 title={c.name}
-                className="w-3.5 h-3.5 rounded-full border border-navy/25"
+                className="w-3.5 h-3.5 rounded-full border border-navy/25 shadow-2xs"
                 style={{ backgroundColor: c.hex }}
               />
             ))}
@@ -89,21 +76,20 @@ export function ProductCard({ product }: ProductCardProps) {
           href={`/product/${product.slug}`}
           className="group-hover:text-terracotta transition-colors"
         >
-          <h3 className="font-serif text-[15px] sm:text-base font-medium leading-snug text-navy line-clamp-2">
+          <h3 className="font-serif text-base font-semibold leading-snug text-navy line-clamp-2 min-h-[2.75rem]">
             {product.name.en}
           </h3>
         </Link>
 
-        <p className="mt-1.5 text-xs text-navy/65 line-clamp-2 flex-1">
+        <p className="mt-1.5 text-xs leading-relaxed text-navy/65 line-clamp-2 flex-1">
           {product.fabric.en}
         </p>
 
-        {/* Size Range & Export Spec Footer */}
-        <div className="mt-3 pt-2.5 border-t border-linen/70 flex items-center justify-between gap-2 text-[11px]">
-          <span className="font-semibold text-navy/75 bg-oat px-2.5 py-0.5 rounded-full">
+        <div className="mt-4 pt-3 border-t border-linen/80 flex items-center justify-between gap-2 text-[11px]">
+          <span className="font-semibold text-navy/80 bg-ivory border border-linen px-2.5 py-1 rounded-full truncate">
             Sizes: {product.sizes[0]} – {product.sizes[product.sizes.length - 1]}
           </span>
-          <span className="font-semibold text-sage">OEM / ODM</span>
+          <span className="font-bold text-sage shrink-0">OEM / ODM</span>
         </div>
       </div>
     </article>
