@@ -1,0 +1,38 @@
+[
+  {
+    "id": "rev-1",
+    "author": { "en": "Farhana Rahman", "bn": "ফারহানা রহমান" },
+    "location": { "en": "Dhanmondi, Dhaka", "bn": "ধানমন্ডি, ঢাকা" },
+    "childAge": { "en": "Mother of a 5-year-old", "bn": "৫ বছরের মেয়ের মা" },
+    "rating": 5,
+    "quote": {
+      "en": "Finally an authentic Bangladeshi kidswear brand that feels genuinely export-grade. The cotton frock kept my daughter completely comfortable through the whole Eid afternoon, and the stitching is spotless.",
+      "bn": "অবশেষে বাংলাদেশে আসল এক্সপোর্ট-মানের শিশুদের পোশাক পেলাম। সুতির ফ্রকটি সারাদিন পরেও আমার মেয়ে ভীষণ আরামে ছিল, আর সেলাইয়ের ফিনিশিং অসাধারণ।"
+    },
+    "productPurchased": { "en": "Eid Garden Embroidered Sage Frock", "bn": "ঈদ গার্ডেন এমব্রয়ডারি সেজ ফ্রক" }
+  },
+  {
+    "id": "rev-2",
+    "author": { "en": "Tanvir Ahmed", "bn": "তানভীর আহমেদ" },
+    "location": { "en": "Uttara, Dhaka", "bn": "উত্তরা, ঢাকা" },
+    "childAge": { "en": "Father of 3 & 7-year-olds", "bn": "৩ ও ৭ বছরের দুই ছেলের বাবা" },
+    "rating": 5,
+    "quote": {
+      "en": "Ordered the Heritage Plaid Set and Ocean Wave shorts set via WhatsApp. Delivered next day in Uttara with Cash on Delivery. Zero shrinkage after three washes!",
+      "bn": "হোয়াটসঅ্যাপে প্লেইড সেট ও শর্টস সেট অর্ডার করেছিলাম। পরদিনই উত্তরায় ক্যাশ অন ডেলিভারিতে পেয়েছি। তিনবার ধোয়ার পরও রঙ বা সাইজ একটুও বদলায়নি!"
+    },
+    "productPurchased": { "en": "Heritage Navy Plaid Shirt & Chino Set", "bn": "হেরিটেজ নেভি প্লেইড শার্ট ও চিনো সেট" }
+  },
+  {
+    "id": "rev-3",
+    "author": { "en": "Nusrat Jahan Chowdhury", "bn": "নুসরাত জাহান চৌধুরী" },
+    "location": { "en": "Nasirabad, Chattogram", "bn": "নাসিরাবাদ, চট্টগ্রাম" },
+    "childAge": { "en": "Newborn Mom", "bn": "নবজাতকের মা" },
+    "rating": 5,
+    "quote": {
+      "en": "Knowing every baby outfit is metal-checked and made with OEKO-TEX safe fabrics gives me real peace of mind. The 3-piece botanical set was the softest gift for my baby's first month.",
+      "bn": "প্রতিটি পোশাক মেটাল-চেকড এবং নিরাপদ সুতির—এটা জেনে নিশ্চিন্তে অর্ডার করেছি। ৩-পিস বেবি সেটটি আমার বাবুর জন্য সবচেয়ে নরম ও আরামদায়ক ছিল।"
+    },
+    "productPurchased": { "en": "Botanical Organic Cotton 3-Piece Set", "bn": "বোটানিক্যাল অর্গানিক কটন ৩-পিস বেবি সেট" }
+  }
+]

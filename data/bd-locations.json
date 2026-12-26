@@ -1,0 +1,83 @@
+[
+  {
+    "district": "Dhaka",
+    "zone": "dhaka",
+    "upazilas": [
+      "Uttara",
+      "Dhanmondi",
+      "Gulshan",
+      "Banani",
+      "Mirpur",
+      "Mohammadpur",
+      "Bashundhara R/A",
+      "Motijheel",
+      "Badda",
+      "Khilgaon",
+      "Rampura",
+      "Tejgaon",
+      "Wari",
+      "Savar",
+      "Keraniganj"
+    ]
+  },
+  {
+    "district": "Gazipur",
+    "zone": "outside",
+    "upazilas": ["Gazipur Sadar", "Tongi", "Kaliakair", "Sreepur", "Kapasia"]
+  },
+  {
+    "district": "Narayanganj",
+    "zone": "outside",
+    "upazilas": ["Narayanganj Sadar", "Fatullah", "Siddhirganj", "Rupganj", "Sonargaon"]
+  },
+  {
+    "district": "Chattogram",
+    "zone": "outside",
+    "upazilas": ["Nasirabad / Khulshi", "Agrabad", "Panchlaish", "Halishahar", "Patenga", "Patiya", "Sitakunda"]
+  },
+  {
+    "district": "Sylhet",
+    "zone": "outside",
+    "upazilas": ["Sylhet Sadar", "Zindabazar", "Amberkhana", "Beanibazar", "Golapganj"]
+  },
+  {
+    "district": "Rajshahi",
+    "zone": "outside",
+    "upazilas": ["Boalia", "Motihar", "Rajpara", "Shah Makhdum", "Paba"]
+  },
+  {
+    "district": "Khulna",
+    "zone": "outside",
+    "upazilas": ["Khulna Sadar", "Sonadanga", "Khalishpur", "Daulatpur", "Dumuria"]
+  },
+  {
+    "district": "Barishal",
+    "zone": "outside",
+    "upazilas": ["Barishal Sadar", "Bakerganj", "Babuganj", "Wazirpur"]
+  },
+  {
+    "district": "Rangpur",
+    "zone": "outside",
+    "upazilas": ["Rangpur Sadar", "Mithapukur", "Pirganj", "Badarganj"]
+  },
+  {
+    "district": "Mymensingh",
+    "zone": "outside",
+    "upazilas": ["Mymensingh Sadar", "Trishal", "Bhaluka", "Muktagachha"]
+  },
+  {
+    "district": "Cumilla",
+    "zone": "outside",
+    "upazilas": ["Cumilla Sadar", "Daudkandi", "Laksam", "Chandina"]
+  },
+  {
+    "district": "Bogura",
+    "zone": "outside",
+    "upazilas": ["Bogura Sadar", "Sherpur", "Shajahanpur", "Shibganj"]
+  },
+  {
+    "district": "Cox's Bazar",
+    "zone": "outside",
+    "upazilas": ["Cox's Bazar Sadar", "Chakaria", "Ramu", "Teknaf"]
+  }
+]

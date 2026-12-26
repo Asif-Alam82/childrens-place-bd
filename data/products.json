@@ -1,0 +1,456 @@
+[
+  {
+    "id": "cpl-b-101",
+    "slug": "ocean-wave-raglan-tee-shorts-set",
+    "sku": "CPL-B-101",
+    "name": { "en": "Ocean Wave Raglan Tee & Tropical Shorts Set" },
+    "shortDescription": { "en": "2-piece summer combed cotton knit & woven shorts set." },
+    "description": {
+      "en": "Inspired by our export boys' summer programme, this 2-piece set pairs a soft 180 GSM combed cotton raglan t-shirt with breezy all-over-print woven cotton shorts. Features an elasticated drawstring waist and skin-safe AZO-free pigment chest artwork."
+    },
+    "category": "boys",
+    "gender": "Boys",
+    "productType": "clothing",
+    "collections": ["new-arrivals", "summer-play", "sale"],
+    "ageGroups": ["2-5Y", "6-9Y"],
+    "sizes": ["2-3Y", "4-5Y", "6-7Y", "8-9Y"],
+    "colors": [
+      { "name": "Heritage Navy", "hex": "#183254" },
+      { "name": "Sage Leaf", "hex": "#4E7A66" }
+    ],
+    "price": 1250,
+    "salePrice": 1050,
+    "inStock": true,
+    "stockCount": 28,
+    "fabric": { "en": "Top: 100% Combed Cotton Single Jersey (180 GSM) • Shorts: 100% Cotton Poplin AOP" },
+    "care": { "en": "Machine wash cold inside out. Line dry in shade. Warm iron on reverse." },
+    "images": [
+      {
+        "src": "/images/products/shark-squad-set.jpg",
+        "alt": "Boys navy raglan cotton tee with ocean wave graphic and tropical leaf shorts",
+        "isPlaceholder": true
+      },
+      {
+        "src": "/images/categories/boys.jpg",
+        "alt": "Boys casual cotton summer styling look",
+        "isPlaceholder": true
+      }
+    ],
+    "badge": "new",
+    "featured": true,
+    "createdAt": "2026-12-23"
+  },
+  {
+    "id": "cpl-g-201",
+    "slug": "daisy-embroidered-denim-overall-set",
+    "sku": "CPL-G-201",
+    "name": { "en": "Daisy Embroidered Denim Overall & Ribbed Tee Set" },
+    "shortDescription": { "en": "Soft enzyme-washed cotton denim dungarees with daisy embroidery." },
+    "description": {
+      "en": "Crafted with our in-house embroidery craftsmanship, these lightweight enzyme-washed denim overalls feature tiny cream daisy stitches, adjustable antique-brass buckles, and a soft 100% cotton ribbed flutter-sleeve tee underneath."
+    },
+    "category": "girls",
+    "gender": "Girls",
+    "productType": "clothing",
+    "collections": ["new-arrivals", "bestsellers"],
+    "ageGroups": ["2-5Y", "6-9Y"],
+    "sizes": ["2-3Y", "4-5Y", "6-7Y", "8-9Y"],
+    "colors": [
+      { "name": "Washed Indigo", "hex": "#547AA5" }
+    ],
+    "price": 1650,
+    "salePrice": null,
+    "inStock": true,
+    "stockCount": 19,
+    "fabric": { "en": "Overall: 100% Soft Enzyme-Washed Cotton Denim (8 oz) • Tee: 100% Cotton Rib Knit" },
+    "care": { "en": "Wash dark denim separately in cold water. Do not bleach." },
+    "images": [
+      {
+        "src": "/images/products/denim-overall-set.jpg",
+        "alt": "Girls washed indigo denim overall with daisy embroidery and ivory ribbed cotton tee",
+        "isPlaceholder": true
+      },
+      {
+        "src": "/images/categories/girls.jpg",
+        "alt": "Girls denim & floral styling inspiration",
+        "isPlaceholder": true
+      }
+    ],
+    "badge": "bestseller",
+    "featured": true,
+    "createdAt": "2026-12-22"
+  },
+  {
+    "id": "cpl-i-301",
+    "slug": "botanical-organic-baby-3pc-set",
+    "sku": "CPL-I-301",
+    "name": { "en": "Botanical Organic Cotton 3-Piece Baby Set" },
+    "shortDescription": { "en": "Organic bodysuit, ribbed sage joggers & matching knit booties." },
+    "description": {
+      "en": "Designed for newborn comfort and effortless gifting, this 3-piece set uses ultra-pure combed cotton with nickel-free shoulder snaps, gentle fold-over waistbands, and needle-safety verified stitching throughout."
+    },
+    "category": "baby",
+    "gender": "Baby",
+    "productType": "clothing",
+    "collections": ["new-arrivals", "bestsellers", "sale"],
+    "ageGroups": ["0-2Y"],
+    "sizes": ["0-3M", "3-6M", "6-12M", "12-18M", "18-24M"],
+    "colors": [
+      { "name": "Eucalyptus Sage", "hex": "#8BA492" },
+      { "name": "Warm Ivory", "hex": "#F3EDE2" }
+    ],
+    "price": 1390,
+    "salePrice": 1190,
+    "inStock": true,
+    "stockCount": 34,
+    "fabric": { "en": "100% Organic Combed Cotton Interlock & Soft Rib Knit (OEKO-TEX® Standard 100 safe)" },
+    "care": { "en": "Gentle machine wash cold with baby-safe detergent. Dry flat." },
+    "images": [
+      {
+        "src": "/images/products/infant-botanical-3pc.jpg",
+        "alt": "Baby cream botanical bodysuit with sage ribbed joggers and matching knit booties",
+        "isPlaceholder": true
+      },
+      {
+        "src": "/images/categories/infants.jpg",
+        "alt": "Smiling baby wearing pastel sage organic cotton 3-piece outfit",
+        "isPlaceholder": true
+      }
+    ],
+    "badge": "new",
+    "featured": true,
+    "createdAt": "2026-12-24"
+  },
+  {
+    "id": "cpl-i-302",
+    "slug": "blush-muslin-gauze-baby-romper-set",
+    "sku": "CPL-I-302",
+    "name": { "en": "Blush Muslin Gauze Ruffle Romper & Bow Set" },
+    "shortDescription": { "en": "Airy double-gauze cotton romper with knotted headband & booties." },
+    "description": {
+      "en": "Crafted from feather-light 100% cotton double-gauze muslin ideal for Bangladesh's warm months. Complete with coconut-look wooden buttons, soft elasticated leg ruffles, knotted headband, and hand-linked knit booties."
+    },
+    "category": "baby",
+    "gender": "Baby",
+    "productType": "clothing",
+    "collections": ["new-arrivals", "summer-play"],
+    "ageGroups": ["0-2Y"],
+    "sizes": ["0-3M", "3-6M", "6-12M", "12-18M", "18-24M"],
+    "colors": [
+      { "name": "Soft Blush", "hex": "#EBC4B8" },
+      { "name": "Warm Ivory", "hex": "#F3EDE2" }
+    ],
+    "price": 1290,
+    "salePrice": null,
+    "inStock": true,
+    "stockCount": 25,
+    "fabric": { "en": "100% Breathable Organic Cotton Double-Gauze Muslin" },
+    "care": { "en": "Gentle cold wash. Gets softer with every wash." },
+    "images": [
+      {
+        "src": "/images/products/blush-muslin-baby-romper.jpg",
+        "alt": "Blush peach cotton muslin ruffled baby romper with knotted headband and knit booties",
+        "isPlaceholder": true
+      }
+    ],
+    "badge": "new",
+    "featured": true,
+    "createdAt": "2026-12-25"
+  },
+  {
+    "id": "cpl-g-202",
+    "slug": "eid-garden-embroidered-sage-frock",
+    "sku": "CPL-G-202",
+    "name": { "en": "Eid Garden Embroidered Sage Cotton Frock" },
+    "shortDescription": { "en": "Festive woven cotton frock with terracotta & ivory yoke embroidery." },
+    "description": {
+      "en": "A centerpiece of our Eid & Festive Edit. Tailored from airy slub woven cotton lined with soft cotton voile so children stay cool all day, detailed with intricate terracotta and ivory floral chest embroidery created at our in-house atelier."
+    },
+    "category": "girls",
+    "gender": "Girls",
+    "productType": "clothing",
+    "collections": ["eid-festive", "new-arrivals", "sale"],
+    "ageGroups": ["2-5Y", "6-9Y", "10-14Y"],
+    "sizes": ["2-3Y", "4-5Y", "6-7Y", "8-9Y", "10-12Y", "13-14Y"],
+    "colors": [
+      { "name": "Dusty Sage", "hex": "#899E8E" },
+      { "name": "Warm Coral", "hex": "#D9755A" }
+    ],
+    "price": 1850,
+    "salePrice": 1590,
+    "inStock": true,
+    "stockCount": 22,
+    "fabric": { "en": "Shell: 100% Woven Cotton Slub • Lining: 100% Pure Cotton Voile" },
+    "care": { "en": "Hand wash or gentle cold cycle inside out to protect embroidery." },
+    "images": [
+      {
+        "src": "/images/products/eid-sage-frock.jpg",
+        "alt": "Girls dusty sage woven cotton Eid frock with floral chest embroidery",
+        "isPlaceholder": true
+      },
+      {
+        "src": "/images/banners/eid-festive.jpg",
+        "alt": "Eid festive lookbook featuring sage embroidered dress",
+        "isPlaceholder": true
+      }
+    ],
+    "badge": "festive",
+    "featured": true,
+    "createdAt": "2026-12-23"
+  },
+  {
+    "id": "cpl-b-102",
+    "slug": "festive-ivory-handloom-panjabi-set",
+    "sku": "CPL-B-102",
+    "name": { "en": "Festive Ivory Handloom-Weave Panjabi Set" },
+    "shortDescription": { "en": "Mandarin-collar cotton panjabi with subtle ochre embroidery & pajama." },
+    "description": {
+      "en": "Timeless Bengali elegance crafted with export-standard finishing. Made from breathable textured ivory cotton with understated golden-ochre placket embroidery and paired with relaxed straight-cut cotton pajama trousers."
+    },
+    "category": "boys",
+    "gender": "Boys",
+    "productType": "clothing",
+    "collections": ["eid-festive", "new-arrivals"],
+    "ageGroups": ["2-5Y", "6-9Y", "10-14Y"],
+    "sizes": ["2-3Y", "4-5Y", "6-7Y", "8-9Y", "10-12Y", "13-14Y"],
+    "colors": [
+      { "name": "Festive Ivory", "hex": "#F4EFE6" }
+    ],
+    "price": 1750,
+    "salePrice": null,
+    "inStock": true,
+    "stockCount": 26,
+    "fabric": { "en": "100% Breathable Textured Cotton (150 GSM) with Silk-Touch Thread Embroidery" },
+    "care": { "en": "Cold gentle wash. Steam or medium iron." },
+    "images": [
+      {
+        "src": "/images/products/eid-ivory-panjabi.jpg",
+        "alt": "Boys ivory textured cotton Eid panjabi with warm ochre embroidery and matching pajama",
+        "isPlaceholder": true
+      },
+      {
+        "src": "/images/banners/eid-festive.jpg",
+        "alt": "Eid festive sibling lookbook featuring ivory cotton panjabi",
+        "isPlaceholder": true
+      }
+    ],
+    "badge": "festive",
+    "featured": true,
+    "createdAt": "2026-12-23"
+  },
+  {
+    "id": "cpl-g-204",
+    "slug": "butter-cream-chunky-cardigan-denim-set",
+    "sku": "CPL-G-204",
+    "name": { "en": "Butter-Cream Knit Cardigan & Relaxed Denim Set" },
+    "shortDescription": { "en": "Soft organic cotton cable-rib cardigan with sky-wash straight jeans." },
+    "description": {
+      "en": "Effortless international everyday style for older kids and tweens (ages 6–14). Pairs a breathable chunky-rib 100% cotton knit cardigan with relaxed-fit enzyme-washed sky denim jeans featuring an inner adjustable waist."
+    },
+    "category": "girls",
+    "gender": "Unisex",
+    "productType": "clothing",
+    "collections": ["new-arrivals", "winter-edit", "bestsellers"],
+    "ageGroups": ["6-9Y", "10-14Y"],
+    "sizes": ["6-7Y", "8-9Y", "10-12Y", "13-14Y"],
+    "colors": [
+      { "name": "Butter Cream", "hex": "#F2E6CE" },
+      { "name": "Sky Indigo", "hex": "#6E9BC2" }
+    ],
+    "price": 2190,
+    "salePrice": null,
+    "inStock": true,
+    "stockCount": 16,
+    "fabric": { "en": "Cardigan: 100% Combed Cotton 7-Gauge Knit • Jeans: 100% Soft Cotton Denim" },
+    "care": { "en": "Machine wash gentle cold. Reshape and dry flat." },
+    "images": [
+      {
+        "src": "/images/products/cream-knit-cardigan-denim.jpg",
+        "alt": "Butter cream ribbed cotton knit cardigan paired with relaxed light blue denim jeans",
+        "isPlaceholder": true
+      }
+    ],
+    "badge": "new",
+    "featured": true,
+    "createdAt": "2026-12-25"
+  },
+  {
+    "id": "cpl-b-103",
+    "slug": "heritage-plaid-woven-shirt-chino-set",
+    "sku": "CPL-B-103",
+    "name": { "en": "Heritage Navy Plaid Shirt & Twill Chino Set" },
+    "shortDescription": { "en": "Yarn-dyed brushed cotton check shirt with tailored navy chinos." },
+    "description": {
+      "en": "Directly from our woven export line — a soft yarn-dyed navy, ochre, and ivory check button-down paired with durable cotton twill chinos featuring an adjustable inner waist elastic for growing kids up to age 14."
+    },
+    "category": "boys",
+    "gender": "Boys",
+    "productType": "clothing",
+    "collections": ["smart-casual", "sale"],
+    "ageGroups": ["2-5Y", "6-9Y", "10-14Y"],
+    "sizes": ["2-3Y", "4-5Y", "6-7Y", "8-9Y", "10-12Y", "13-14Y"],
+    "colors": [
+      { "name": "Heritage Navy", "hex": "#183254" },
+      { "name": "Warm Ochre", "hex": "#D49B41" }
+    ],
+    "price": 1690,
+    "salePrice": 1450,
+    "inStock": true,
+    "stockCount": 18,
+    "fabric": { "en": "Shirt: 100% Yarn-Dyed Brushed Cotton • Chino: 98% Cotton, 2% Elastane Twill" },
+    "care": { "en": "Machine wash cold with like colors. Tumble dry low." },
+    "images": [
+      {
+        "src": "/images/products/boys-heritage-plaid-set.jpg",
+        "alt": "Boys navy ochre and ivory plaid button-up cotton shirt with navy chino pants",
+        "isPlaceholder": true
+      }
+    ],
+    "badge": "sale",
+    "featured": true,
+    "createdAt": "2026-12-18"
+  },
+  {
+    "id": "cpl-g-203",
+    "slug": "classic-tartan-peter-pan-pleated-dress",
+    "sku": "CPL-G-203",
+    "name": { "en": "Classic Tartan Peter-Pan Collar Pleated Dress" },
+    "shortDescription": { "en": "Timeless yarn-dyed navy & sage plaid woven dress with knife pleats." },
+    "description": {
+      "en": "Inspired by our renowned European woven dress and schoolwear programme, this Peter-Pan collar frock features crisp knife pleats, tortoiseshell buttons, and breathable yarn-dyed cotton twill that holds its shape wash after wash."
+    },
+    "category": "girls",
+    "gender": "Girls",
+    "productType": "clothing",
+    "collections": ["smart-casual", "bestsellers"],
+    "ageGroups": ["2-5Y", "6-9Y", "10-14Y"],
+    "sizes": ["4-5Y", "6-7Y", "8-9Y", "10-12Y", "13-14Y"],
+    "colors": [
+      { "name": "Heritage Navy", "hex": "#183254" }
+    ],
+    "price": 1550,
+    "salePrice": null,
+    "inStock": true,
+    "stockCount": 15,
+    "fabric": { "en": "100% Yarn-Dyed Soft Brushed Cotton Twill" },
+    "care": { "en": "Machine wash gentle cold. Hang dry to preserve pleats." },
+    "images": [
+      {
+        "src": "/images/products/plaid-school-dress.jpg",
+        "alt": "Girls classic navy sage and cream plaid collared pleated cotton dress",
+        "isPlaceholder": true
+      }
+    ],
+    "badge": null,
+    "featured": false,
+    "createdAt": "2026-12-15"
+  },
+  {
+    "id": "cpl-u-401",
+    "slug": "terracotta-sherpa-lined-quilted-puffer-coat",
+    "sku": "CPL-U-401",
+    "name": { "en": "Terracotta Sherpa-Lined Quilted Puffer Coat" },
+    "shortDescription": { "en": "Lightweight wind-resistant winter coat with cloud-soft fleece hood." },
+    "description": {
+      "en": "Built on our export winter outerwear expertise, this feather-light quilted puffer coat keeps children warm during crisp Dhaka mornings and northern Bangladesh winters without feeling bulky. Features a plush sherpa-lined hood and easy snap placket."
+    },
+    "category": "boys",
+    "gender": "Unisex",
+    "productType": "clothing",
+    "collections": ["winter-edit", "sale"],
+    "ageGroups": ["2-5Y", "6-9Y", "10-14Y"],
+    "sizes": ["2-3Y", "4-5Y", "6-7Y", "8-9Y", "10-12Y", "13-14Y"],
+    "colors": [
+      { "name": "Warm Coral", "hex": "#C87352" },
+      { "name": "Heritage Navy", "hex": "#183254" }
+    ],
+    "price": 2450,
+    "salePrice": 1990,
+    "inStock": true,
+    "stockCount": 14,
+    "fabric": { "en": "Outer: Water-Repellent Matte Poly • Lining: Cloud-Soft Sherpa Fleece • Recycled Eco-Fill" },
+    "care": { "en": "Machine wash cold gentle cycle. Do not iron. Dry flat." },
+    "images": [
+      {
+        "src": "/images/products/quilted-puffer-coat.jpg",
+        "alt": "Kids warm terracotta quilted hooded winter puffer coat with cream sherpa fleece lining",
+        "isPlaceholder": true
+      }
+    ],
+    "badge": "winter",
+    "featured": false,
+    "createdAt": "2026-12-17"
+  },
+  {
+    "id": "cpl-a-501",
+    "slug": "cotton-explorer-backpack-accessories-bundle",
+    "sku": "CPL-A-501",
+    "name": { "en": "Little Explorer Canvas Backpack & Sun Hat Bundle" },
+    "shortDescription": { "en": "Sage cotton backpack, cream bucket hat, 2-pack ribbed socks & linen bows." },
+    "description": {
+      "en": "Everything little adventurers need for preschool, day trips, and sunny afternoons. Includes our lightweight washed cotton-canvas mini backpack, chin-tie sun bucket hat, two pairs of combed cotton ribbed crew socks, and 3 natural linen hair clips."
+    },
+    "category": "accessories",
+    "gender": "Unisex",
+    "productType": "accessories",
+    "collections": ["new-arrivals", "bestsellers"],
+    "ageGroups": ["2-5Y", "6-9Y"],
+    "sizes": ["2-5Y", "6-9Y"],
+    "colors": [
+      { "name": "Sage Leaf", "hex": "#7D9B8B" },
+      { "name": "Warm Ivory", "hex": "#F3EDE2" }
+    ],
+    "price": 1150,
+    "salePrice": 980,
+    "inStock": true,
+    "stockCount": 32,
+    "fabric": { "en": "Backpack & Hat: 100% Washed Cotton Canvas • Socks: 85% Combed Cotton, 15% Elastane" },
+    "care": { "en": "Spot clean backpack. Gentle machine wash hat and socks." },
+    "images": [
+      {
+        "src": "/images/products/cotton-explorer-accessories.jpg",
+        "alt": "Kids sage mini canvas backpack, cream cotton bucket hat, ochre and sky socks, and linen hair clips",
+        "isPlaceholder": true
+      }
+    ],
+    "badge": "new",
+    "featured": true,
+    "createdAt": "2026-12-25"
+  },
+  {
+    "id": "cpl-a-502",
+    "slug": "newborn-muslin-swaddle-sunhat-gift-set",
+    "sku": "CPL-A-502",
+    "name": { "en": "Newborn Striped Sun Hat, Muslin Swaddle & Booties Set" },
+    "shortDescription": { "en": "4-piece organic baby welcome accessories gift box." },
+    "description": {
+      "en": "A thoughtful newborn welcome gift crafted from our softest OEKO-TEX® aligned fabrics. Pairs an airy double-gauze cotton swaddle wrap with a yarn-dyed striped sun hat and matching sage knitted mittens and booties."
+    },
+    "category": "accessories",
+    "gender": "Baby",
+    "productType": "accessories",
+    "collections": ["new-arrivals", "sale"],
+    "ageGroups": ["0-2Y"],
+    "sizes": ["0-6M", "6-12M", "12-24M"],
+    "colors": [
+      { "name": "Warm Ivory", "hex": "#F3EDE2" },
+      { "name": "Sage Leaf", "hex": "#8BA492" }
+    ],
+    "price": 990,
+    "salePrice": 850,
+    "inStock": true,
+    "stockCount": 40,
+    "fabric": { "en": "100% Organic Cotton Muslin & Soft Combed Cotton Knit" },
+    "care": { "en": "Gentle machine wash cold with baby-safe detergent." },
+    "images": [
+      {
+        "src": "/images/products/baby-sunhat-swaddle-bundle.jpg",
+        "alt": "Baby striped cotton sun hat, cream muslin swaddle blanket, and sage knitted mittens and booties",
+        "isPlaceholder": true
+      }
+    ],
+    "badge": "sale",
+    "featured": false,
+    "createdAt": "2026-12-21"
+  }
+]

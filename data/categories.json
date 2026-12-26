@@ -1,0 +1,62 @@
+[
+  {
+    "id": "baby",
+    "slug": "baby",
+    "name": { "en": "Baby" },
+    "ageLabel": { "en": "0 – 2 Years" },
+    "description": {
+      "en": "Feather-soft organic cotton rompers, muslin sets, and nickel-free snap essentials for newborns and toddlers."
+    },
+    "image": "/images/categories/infants.jpg",
+    "imageAlt": {
+      "en": "Smiling baby sitting on a knitted cotton blanket wearing a pastel sage organic cotton romper set"
+    },
+    "isPlaceholderImage": true,
+    "featured": true
+  },
+  {
+    "id": "boys",
+    "slug": "boys",
+    "name": { "en": "Boys" },
+    "ageLabel": { "en": "2 – 14 Years" },
+    "description": {
+      "en": "Breathable combed cotton graphic sets, yarn-dyed plaid shirts, chinos, and tailored festive panjabis."
+    },
+    "image": "/images/categories/boys.jpg",
+    "imageAlt": {
+      "en": "Cheerful boy wearing navy combed cotton t-shirt and soft khaki cotton shorts"
+    },
+    "isPlaceholderImage": true,
+    "featured": true
+  },
+  {
+    "id": "girls",
+    "slug": "girls",
+    "name": { "en": "Girls" },
+    "ageLabel": { "en": "2 – 14 Years" },
+    "description": {
+      "en": "Floral cotton frocks, daisy-embroidered denim overalls, classic tartan dresses, and pastel knitwear."
+    },
+    "image": "/images/categories/girls.jpg",
+    "imageAlt": {
+      "en": "Smiling girl wearing a cream floral cotton dress layered with a light indigo denim jacket"
+    },
+    "isPlaceholderImage": true,
+    "featured": true
+  },
+  {
+    "id": "accessories",
+    "slug": "accessories",
+    "name": { "en": "Accessories" },
+    "ageLabel": { "en": "0 – 14 Years" },
+    "description": {
+      "en": "Organic cotton sun hats, mini canvas backpacks, ribbed knit socks, muslin swaddles, and linen hair bows."
+    },
+    "image": "/images/products/cotton-explorer-accessories.jpg",
+    "imageAlt": {
+      "en": "Children's cream cotton bucket hat, dusty sage canvas backpack, ribbed socks, and linen hair clips"
+    },
+    "isPlaceholderImage": true,
+    "featured": true
+  }
+]

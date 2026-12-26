@@ -1,0 +1,209 @@
+{
+  "brand": {
+    "name": "Children Place Ltd.",
+    "shortName": "Children Place",
+    "nameBn": "চিলড্রেন প্লেস লিমিটেড",
+    "tagline": {
+      "en": "Kids Wear Under One Roof",
+      "bn": "এক ছাদের নিচে শিশুদের সব পোশাক"
+    },
+    "foundedYear": 1993,
+    "domain": "childrenplacebd.com",
+    "tradeLicense": "129670",
+    "vatNumber": "BIN000151887-0503",
+    "tinNumber": "412470911695",
+    "contact": {
+      "phoneDisplay": "+880 1711-000000",
+      "phoneHref": "+8801711000000",
+      "whatsappNumber": "8801711000000",
+      "supportEmail": "care@childrenplacebd.com",
+      "leadershipEmails": [
+        {
+          "name": "Lutfuzzaman Shameem",
+          "role": { "en": "Chairman & Managing Director", "bn": "চেয়ারম্যান ও ব্যবস্থাপনা পরিচালক" },
+          "email": "shameem@childrenplacebd.com"
+        },
+        {
+          "name": "Lutful Ahad",
+          "role": { "en": "Director", "bn": "পরিচালক" },
+          "email": "lutfulahad@childrenplacebd.com"
+        }
+      ],
+      "address": {
+        "en": "House 14, Road 7, Sector 4, Uttara, Dhaka 1230, Bangladesh (Factory & Flagship Studio)",
+        "bn": "বাড়ি ১৪, রোড ৭, সেক্টর ৪, উত্তরা, ঢাকা ১২৩০, বাংলাদেশ (ফ্যাক্টরি ও ফ্ল্যাগশিপ স্টুডিও)"
+      },
+      "hours": {
+        "en": "Saturday – Thursday: 9:30 AM – 8:00 PM (BST)",
+        "bn": "শনিবার – বৃহস্পতিবার: সকাল ৯:৩০ – রাত ৮:০০"
+      }
+    },
+    "social": {
+      "facebook": "https://facebook.com/childrenplacebd",
+      "instagram": "https://instagram.com/childrenplacebd",
+      "youtube": "https://youtube.com/@childrenplacebd"
+    }
+  },
+  "announcementBar": {
+    "en": "Export-Quality Kidswear Direct from Our Compliant Bangladesh Factory • Free Delivery Above ৳2,500",
+    "bn": "আমাদের নিজস্ব কমপ্লায়েন্ট ফ্যাক্টরির এক্সপোর্ট-কোয়ালিটি কিডসওয়্যার • ৳২,৫০০+ অর্ডারে ফ্রি ডেলিভারি"
+  },
+  "shipping": {
+    "dhaka": 80,
+    "outsideDhaka": 140,
+    "freeThreshold": 2500
+  },
+  "hero": {
+    "eyebrow": {
+      "en": "Crafting Childhood Joy Since 1993",
+      "bn": "১৯৯৩ সাল থেকে শৈশবের আনন্দ বুননে"
+    },
+    "title": {
+      "en": "Export-Grade Kidswear, Tailored for Bangladesh",
+      "bn": "বাংলাদেশের শিশুদের জন্য এক্সপোর্ট-মানের পোশাক"
+    },
+    "subtitle": {
+      "en": "Soft 100% combed cotton, needle-safe stitching, and skin-gentle dyes — crafted in our own WRAP & OEKO-TEX aligned atelier for ages 0 to 12.",
+      "bn": "১০০% নরম কম্বড কটন, নিডল-সেফ সেলাই ও ত্বক-বান্ধব রঙে ০ থেকে ১২ বছর বয়সী শিশুদের জন্য আমাদের নিজস্ব ফ্যাক্টরিতে তৈরি।"
+    },
+    "primaryCta": {
+      "en": "Explore Collection",
+      "bn": "কালেকশন দেখুন"
+    },
+    "secondaryCta": {
+      "en": "Our Heritage",
+      "bn": "আমাদের গল্প"
+    },
+    "image": "/images/banners/hero-kidswear.jpg",
+    "imageAlt": {
+      "en": "Three cheerful Bangladeshi children wearing Children Place Ltd cotton shirts, floral dresses, and knit rompers on a sunlit veranda",
+      "bn": "চিলড্রেন প্লেস লিমিটেডের সুতির পোশাকে তিনজন হাস্যোজ্জ্বল বাংলাদেশি শিশু"
+    },
+    "isPlaceholderImage": true
+  },
+  "trustBadges": [
+    {
+      "id": "cotton",
+      "icon": "sparkles",
+      "title": { "en": "100% Combed Cotton", "bn": "১০০% কম্বড কটন" },
+      "description": {
+        "en": "Breathable knit & woven fabrics chosen for Bangladesh's warm climate.",
+        "bn": "বাংলাদেশের আবহাওয়ার উপযোগী আরামদায়ক নিট ও ওভেন কাপড়।"
+      }
+    },
+    {
+      "id": "safety",
+      "icon": "shield-check",
+      "title": { "en": "Needle-Safe & Metal-Checked", "bn": "নিডল-সেফ ও মেটাল-চেকড" },
+      "description": {
+        "en": "Every garment passes strict metal detection & OEKO-TEX safe dye standards.",
+        "bn": "প্রতিটি পোশাক মেটাল ডিটেকশন ও নিরাপদ রঙের পরীক্ষায় উত্তীর্ণ।"
+      }
+    },
+    {
+      "id": "returns",
+      "icon": "refresh-cw",
+      "title": { "en": "7-Day Easy Exchange", "bn": "৭ দিনের সহজ এক্সচেঞ্জ" },
+      "description": {
+        "en": "Wrong size? Hassle-free exchange across Dhaka & all 64 districts.",
+        "bn": "সাইজ নিয়ে চিন্তিত? ঢাকাসহ ৬৪ জেলায় সহজ এক্সচেঞ্জ সুবিধা।"
+      }
+    },
+    {
+      "id": "cod",
+      "icon": "truck",
+      "title": { "en": "Cash on Delivery & bKash", "bn": "ক্যাশ অন ডেলিভারি ও বিকাশ" },
+      "description": {
+        "en": "Nationwide delivery with COD, bKash, and Nagad convenience.",
+        "bn": "সারা দেশে ক্যাশ অন ডেলিভারি, বিকাশ ও নগদে নিরাপদ পেমেন্ট।"
+      }
+    }
+  ],
+  "eidSpotlight": {
+    "eyebrow": {
+      "en": "Eid & Festive Edit",
+      "bn": "ঈদ ও উৎসব কালেকশন"
+    },
+    "title": {
+      "en": "Timeless Comfort for Every Celebration",
+      "bn": "প্রতিটি উৎসবে আরামদায়ক আভিজাত্য"
+    },
+    "description": {
+      "en": "From delicately embroidered sage cotton frocks to airy handloom-feel ivory panjabis — crafted in-house with soft inner linings so little ones stay comfortable from morning prayers to evening dawat.",
+      "bn": "সূক্ষ্ম এমব্রয়ডারি করা সেজ কটন ফ্রক থেকে শুরু করে আরামদায়ক আইভরি পাঞ্জাবি—নিজস্ব ফ্যাক্টরিতে তৈরি, যাতে ঈদের সকাল থেকে রাত পর্যন্ত শিশুরা থাকে স্বচ্ছন্দ।"
+    },
+    "cta": {
+      "en": "Shop Festive Edit",
+      "bn": "উৎসব কালেকশন দেখুন"
+    },
+    "href": "/shop?collection=eid-festive",
+    "image": "/images/banners/eid-festive.jpg",
+    "imageAlt": {
+      "en": "Bangladeshi children dressed in Children Place Ltd sage embroidered frock and ivory cotton panjabi in a sunlit courtyard",
+      "bn": "চিলড্রেন প্লেস লিমিটেডের ঈদ কালেকশনে সাজা দুই শিশু"
+    },
+    "isPlaceholderImage": true,
+    "highlights": [
+      { "en": "In-house fine thread & metallic embroidery", "bn": "নিজস্ব ইন-হাউস সূক্ষ্ম এমব্রয়ডারি" },
+      { "en": "Soft breathable cotton lining — zero itch", "bn": "নরম সুতির লাইনিং—ত্বকে কোনো অস্বস্তি নেই" },
+      { "en": "Matching sibling looks for ages 1–12", "bn": "১–১২ বছর বয়সী ভাই-বোনের ম্যাচিং পোশাক" }
+    ]
+  },
+  "brandStoryTeaser": {
+    "eyebrow": {
+      "en": "Direct From Our Atelier",
+      "bn": "সরাসরি আমাদের অ্যাটেলিয়ার থেকে"
+    },
+    "title": {
+      "en": "Trusted by Global Brands. Now Crafted Directly for Your Family.",
+      "bn": "বিশ্বখ্যাত ব্র্যান্ডের আস্থা। এখন সরাসরি আপনার পরিবারের জন্য।"
+    },
+    "body": {
+      "en": "Since 1993, Children Place Ltd. has been a pioneer in knit and woven children's apparel in Bangladesh — exporting millions of sets to leading international retailers across the USA and Europe. Every stitch follows stringent needle-safety checks, moisture-controlled care, and eco-conscious solar & water stewardship.",
+      "bn": "১৯৯৩ সাল থেকে চিলড্রেন প্লেস লিমিটেড বাংলাদেশে নিট ও ওভেন শিশুদের পোশাক তৈরিতে অগ্রণী ভূমিকা রেখে চলেছে। আমেরিকা ও ইউরোপের বিশ্বখ্যাত ব্র্যান্ডের মানদণ্ড মেনে, নিরাপদ নিডল-চেক এবং পরিবেশবান্ধব উপায়ে প্রতিটি পোশাক তৈরি হয়।"
+    },
+    "cta": {
+      "en": "Read Our Craft & Compliance Story",
+      "bn": "আমাদের মান ও কারখানার গল্প পড়ুন"
+    },
+    "image": "/images/brand/atelier-craft.jpg",
+    "imageAlt": {
+      "en": "Skilled Bangladeshi seamstress inspecting organic cotton babywear stitching in a bright sunlit studio",
+      "bn": "চিলড্রেন প্লেস লিমিটেডের স্টুডিওতে দক্ষ কারিগর শিশুদের সুতির পোশাক পরীক্ষা করছেন"
+    },
+    "isPlaceholderImage": true,
+    "metrics": [
+      { "value": "30+", "label": { "en": "Years of Craft", "bn": "বছরের অভিজ্ঞতা" } },
+      { "value": "1,239", "label": { "en": "Skilled Artisans", "bn": "দক্ষ কর্মী" } },
+      { "value": "800K+", "label": { "en": "Monthly Capacity", "bn": "মাসিক উৎপাদন ক্ষমতা" } },
+      { "value": "100%", "label": { "en": "Metal-Checked Safe", "bn": "মেটাল-চেকড নিরাপদ" } }
+    ],
+    "certifications": [
+      "WRAP",
+      "ACCORD",
+      "OEKO-TEX® 100",
+      "SEDEX / SMETA",
+      "BSCI",
+      "ZDHC"
+    ],
+    "globalBuyers": [
+      "LC Waikiki",
+      "French Toast",
+      "Allura",
+      "dELiA*s",
+      "Duck Duck Goose",
+      "Global Fashion Group",
+      "Mon Petit",
+      "Sweet 'n Sassy"
+    ]
+  },
+  "nav": [
+    { "href": "/shop/new-arrivals", "label": { "en": "New Arrivals" } },
+    { "href": "/shop/baby", "label": { "en": "Baby" } },
+    { "href": "/shop/boys", "label": { "en": "Boys" } },
+    { "href": "/shop/girls", "label": { "en": "Girls" } },
+    { "href": "/shop/clothing", "label": { "en": "Clothing" } },
+    { "href": "/shop/accessories", "label": { "en": "Accessories" } },
+    { "href": "/shop/sale", "label": { "en": "Sale" }, "highlight": true }
+  ]
+}

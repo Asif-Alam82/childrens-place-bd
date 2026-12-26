@@ -1,0 +1,42 @@
+[
+  {
+    "id": "0-2Y",
+    "label": "0 – 2 Years (Baby)",
+    "subtitle": "Soft, generous cuts with easy diaper room and gentle waistbands.",
+    "rows": [
+      { "size": "0-3M", "age": "0 – 3 Months", "heightCm": "56 – 62 cm", "chestCm": "41 – 44 cm", "waistCm": "40 – 43 cm" },
+      { "size": "3-6M", "age": "3 – 6 Months", "heightCm": "62 – 68 cm", "chestCm": "44 – 46 cm", "waistCm": "43 – 45 cm" },
+      { "size": "6-12M", "age": "6 – 12 Months", "heightCm": "68 – 78 cm", "chestCm": "46 – 49 cm", "waistCm": "45 – 48 cm" },
+      { "size": "12-18M", "age": "12 – 18 Months", "heightCm": "78 – 86 cm", "chestCm": "49 – 51 cm", "waistCm": "48 – 50 cm" },
+      { "size": "18-24M", "age": "18 – 24 Months", "heightCm": "86 – 92 cm", "chestCm": "51 – 53 cm", "waistCm": "50 – 52 cm" }
+    ]
+  },
+  {
+    "id": "2-5Y",
+    "label": "2 – 5 Years (Toddler & Preschool)",
+    "subtitle": "Play-ready mobility with room for active movement and growth.",
+    "rows": [
+      { "size": "2-3Y", "age": "2 – 3 Years", "heightCm": "92 – 98 cm", "chestCm": "53 – 55 cm", "waistCm": "51 – 53 cm" },
+      { "size": "3-4Y", "age": "3 – 4 Years", "heightCm": "98 – 104 cm", "chestCm": "55 – 57 cm", "waistCm": "53 – 54 cm" },
+      { "size": "4-5Y", "age": "4 – 5 Years", "heightCm": "104 – 110 cm", "chestCm": "57 – 59 cm", "waistCm": "54 – 56 cm" }
+    ]
+  },
+  {
+    "id": "6-9Y",
+    "label": "6 – 9 Years (Little Kids)",
+    "subtitle": "Tailored everyday proportions with adjustable inner waist elastics on trousers.",
+    "rows": [
+      { "size": "6-7Y", "age": "6 – 7 Years", "heightCm": "116 – 122 cm", "chestCm": "61 – 64 cm", "waistCm": "57 – 59 cm" },
+      { "size": "8-9Y", "age": "8 – 9 Years", "heightCm": "128 – 134 cm", "chestCm": "65 – 69 cm", "waistCm": "60 – 63 cm" }
+    ]
+  },
+  {
+    "id": "10-14Y",
+    "label": "10 – 14 Years (Big Kids & Junior)",
+    "subtitle": "Modern relaxed silhouettes designed for comfort and confidence.",
+    "rows": [
+      { "size": "10-12Y", "age": "10 – 12 Years", "heightCm": "140 – 152 cm", "chestCm": "72 – 78 cm", "waistCm": "64 – 68 cm" },
+      { "size": "13-14Y", "age": "13 – 14 Years", "heightCm": "154 – 164 cm", "chestCm": "79 – 85 cm", "waistCm": "69 – 73 cm" }
+    ]
+  }
+]
