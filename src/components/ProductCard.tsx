@@ -1,80 +1,46 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ShoppingBag, Check } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import type { Product } from "@/types/store";
-import { useCart } from "@/context/CartContext";
-import { formatBDT } from "@/lib/format";
 
 interface ProductCardProps {
   product: Product;
 }
 
-const BADGE_LABELS: Record<string, { label: string; className: string }> = {
-  new: {
-    label: "New",
-    className: "bg-white/95 text-navy border border-linen",
-  },
-  festive: {
-    label: "Eid Edit",
-    className: "bg-[#FFF3D6] text-[#8F5B05]",
-  },
-  bestseller: {
-    label: "Bestseller",
+const PROGRAMME_TAG: Record<string, { label: string; className: string }> = {
+  baby: {
+    label: "Baby Programme",
     className: "bg-[#E6F7F4] text-[#146B5E]",
   },
-  sale: {
-    label: "Sale",
-    className: "bg-terracotta text-white",
+  boys: {
+    label: "Boys' Programme",
+    className: "bg-[#EDF5FD] text-[#1F5C99]",
   },
-  winter: {
-    label: "Winter",
-    className: "bg-[#EBF4FC] text-[#245A8E]",
+  girls: {
+    label: "Girls' Programme",
+    className: "bg-[#FDF0F3] text-[#B83B5E]",
+  },
+  accessories: {
+    label: "Sets & Accessories",
+    className: "bg-[#FFF5E6] text-[#9E6208]",
   },
 };
 
 export function ProductCard({ product }: ProductCardProps) {
-  const { addItem } = useCart();
-  const [selectedColor, setSelectedColor] = useState(
-    product.colors[0]?.name ?? "Default"
-  );
-  const [selectedSize, setSelectedSize] = useState(
-    product.sizes[0] ?? "4-5Y"
-  );
-  const [added, setAdded] = useState(false);
-
   const primaryImage = product.images[0];
-  const activePrice = product.salePrice ?? product.price;
-  const hasSale = product.salePrice !== null && product.salePrice < product.price;
-  const savingsPct = hasSale
-    ? Math.round(((product.price - activePrice) / product.price) * 100)
-    : 0;
-  const badgeMeta = product.badge ? BADGE_LABELS[product.badge] : null;
-
-  const handleQuickAdd = (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    addItem({
-      productId: product.id,
-      slug: product.slug,
-      name: product.name,
-      image: primaryImage.src,
-      price: activePrice,
-      size: selectedSize,
-      color: selectedColor,
-      quantity: 1,
-    });
-    setAdded(true);
-    window.setTimeout(() => setAdded(false), 1800);
-  };
+  const tag = PROGRAMME_TAG[product.category] ?? PROGRAMME_TAG.boys;
 
   return (
-    <article className="group flex flex-col bg-white rounded-2xl border border-linen/80 overflow-hidden transition-all duration-300 hover:shadow-lg hover:border-linen">
-      {/* Product Portrait Canvas */}
+    <article className="group flex flex-col bg-white rounded-2xl border border-linen/90 overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5">
+      {/* Garment Portrait */}
       <div className="relative aspect-[3/4] w-full overflow-hidden bg-oat">
-        <Link href={`/product/${product.slug}`} className="relative block w-full h-full">
+        <Link
+          href={`/product/${product.slug}`}
+          className="relative block w-full h-full"
+        >
           <Image
             src={primaryImage.src}
             alt={primaryImage.alt}
@@ -84,96 +50,39 @@ export function ProductCard({ product }: ProductCardProps) {
           />
         </Link>
 
-        {/* Refined Minimal Editorial Badges */}
-        <div className="absolute top-3 left-3 flex flex-wrap gap-1.5 pointer-events-none">
-          {badgeMeta && (
-            <span
-              className={`rounded-full px-2.5 py-0.5 text-[10.5px] font-bold uppercase tracking-wider shadow-2xs ${badgeMeta.className}`}
-            >
-              {badgeMeta.label}
-            </span>
-          )}
-          {hasSale && savingsPct > 0 && (
-            <span className="rounded-full bg-terracotta text-white px-2.5 py-0.5 text-[10.5px] font-bold tracking-wider shadow-2xs">
-              -{savingsPct}%
-            </span>
-          )}
-        </div>
+        {/* Category Programme Pill */}
+        <span
+          className={`absolute top-3 left-3 rounded-full px-3 py-1 text-[10.5px] font-bold uppercase tracking-wider shadow-2xs pointer-events-none ${tag.className}`}
+        >
+          {tag.label}
+        </span>
 
-        {/* Quick Size + Quick Add Tray (Zara / Next Kids pattern) */}
-        <div className="absolute inset-x-2.5 bottom-2.5 rounded-xl bg-white/95 backdrop-blur-sm p-2.5 shadow-md border border-linen/70 transition-all duration-300 sm:opacity-0 sm:translate-y-2 sm:group-hover:opacity-100 sm:group-hover:translate-y-0 sm:focus-within:opacity-100 sm:focus-within:translate-y-0">
-          <div className="flex flex-wrap gap-1 mb-2" role="group" aria-label="Quick select size">
-            {product.sizes.slice(0, 5).map((sz) => {
-              const active = selectedSize === sz;
-              return (
-                <button
-                  key={sz}
-                  type="button"
-                  onClick={() => setSelectedSize(sz)}
-                  className={`rounded-md px-1.5 py-0.5 text-[10px] font-semibold transition-colors cursor-pointer ${
-                    active
-                      ? "bg-navy text-white"
-                      : "bg-oat text-navy/80 hover:bg-linen"
-                  }`}
-                >
-                  {sz}
-                </button>
-              );
-            })}
-          </div>
-          <button
-            type="button"
-            onClick={handleQuickAdd}
-            aria-label={`Add ${product.name.en} size ${selectedSize} to bag`}
-            className={`w-full inline-flex items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-bold transition-colors cursor-pointer ${
-              added
-                ? "bg-sage text-white"
-                : "bg-navy text-white hover:bg-terracotta"
-            }`}
-          >
-            {added ? (
-              <>
-                <Check className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Added ({selectedSize})</span>
-              </>
-            ) : (
-              <>
-                <ShoppingBag className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Quick Add · {selectedSize}</span>
-              </>
-            )}
-          </button>
-        </div>
+        {/* Hover Style Spec CTA */}
+        <Link
+          href={`/product/${product.slug}`}
+          className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-white/95 px-3.5 py-2 text-xs font-bold text-navy shadow-md transition-all group-hover:bg-navy group-hover:text-white"
+        >
+          <span>Style Spec</span>
+          <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+        </Link>
       </div>
 
-      {/* Clean Editorial Product Details */}
+      {/* B2B Garment Specification Summary (Zero Retail Pricing) */}
       <div className="flex flex-1 flex-col p-4">
-        {/* Swatches + Category Tag */}
         <div className="flex items-center justify-between gap-2 mb-2">
-          <div className="flex items-center gap-1.5" aria-label="Available colors">
-            {product.colors.map((c) => {
-              const isSelected = selectedColor === c.name;
-              return (
-                <button
-                  key={c.name}
-                  type="button"
-                  title={c.name}
-                  onClick={() => setSelectedColor(c.name)}
-                  aria-label={`Select color ${c.name}`}
-                  aria-pressed={isSelected}
-                  className={`w-3.5 h-3.5 rounded-full border transition-transform cursor-pointer ${
-                    isSelected
-                      ? "ring-2 ring-offset-1 ring-navy scale-110 border-white"
-                      : "border-navy/25 hover:scale-110"
-                  }`}
-                  style={{ backgroundColor: c.hex }}
-                />
-              );
-            })}
-          </div>
-          <span className="text-[11px] font-medium text-navy/55">
-            {product.sizes[0]} – {product.sizes[product.sizes.length - 1]}
+          <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-terracotta">
+            {product.sku}
           </span>
+          <div className="flex items-center gap-1.5" aria-label="Sample colorways">
+            {product.colors.map((c) => (
+              <span
+                key={c.name}
+                title={c.name}
+                className="w-3.5 h-3.5 rounded-full border border-navy/25"
+                style={{ backgroundColor: c.hex }}
+              />
+            ))}
+          </div>
         </div>
 
         <Link
@@ -185,25 +94,16 @@ export function ProductCard({ product }: ProductCardProps) {
           </h3>
         </Link>
 
-        <p className="mt-1 text-xs text-navy/60 line-clamp-1 flex-1">
-          {product.shortDescription.en}
+        <p className="mt-1.5 text-xs text-navy/65 line-clamp-2 flex-1">
+          {product.fabric.en}
         </p>
 
-        {/* Price Row */}
-        <div className="mt-3 pt-2.5 border-t border-linen/60 flex items-baseline justify-between gap-2">
-          <div className="flex items-baseline gap-2">
-            <span className={`text-[15px] font-bold ${hasSale ? "text-terracotta" : "text-navy"}`}>
-              {formatBDT(activePrice, "en")}
-            </span>
-            {hasSale && (
-              <span className="text-xs text-navy/40 line-through">
-                {formatBDT(product.price, "en")}
-              </span>
-            )}
-          </div>
-          <span className="text-[11px] font-medium text-navy/50">
-            {product.gender}
+        {/* Size Range & Export Spec Footer */}
+        <div className="mt-3 pt-2.5 border-t border-linen/70 flex items-center justify-between gap-2 text-[11px]">
+          <span className="font-semibold text-navy/75 bg-oat px-2.5 py-0.5 rounded-full">
+            Sizes: {product.sizes[0]} – {product.sizes[product.sizes.length - 1]}
           </span>
+          <span className="font-semibold text-sage">OEM / ODM</span>
         </div>
       </div>
     </article>

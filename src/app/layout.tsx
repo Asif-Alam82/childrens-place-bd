@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Providers } from "@/components/Providers";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
@@ -9,26 +8,26 @@ import { siteConfig } from "@/lib/data";
 export const metadata: Metadata = {
   metadataBase: new URL(`https://${siteConfig.brand.domain}`),
   title: {
-    default: `${siteConfig.brand.name} — ${siteConfig.brand.tagline.en} | Bangladesh Kidswear`,
+    default: `${siteConfig.brand.name} — ${siteConfig.brand.tagline.en} | Garment Manufacturer Bangladesh`,
     template: `%s | ${siteConfig.brand.name}`,
   },
   description:
-    "Export-quality Bangladeshi kidswear for ages 0–14 crafted directly in our own WRAP & OEKO-TEX aligned factory since 1993. Soft 100% combed cotton baby, boys', girls', and accessories collections with Cash on Delivery across Bangladesh.",
+    "Children Place Ltd. is a leading compliant knit (60%) and woven (40%) children's apparel manufacturer in Bangladesh since 1993 — offering in-house embroidery, prints, AOP, needle-safe quality, and export capacity for global retailers.",
   keywords: [
     "Children Place Ltd",
-    "kidswear Bangladesh",
-    "baby clothes Dhaka",
-    "export quality kids clothes Bangladesh",
-    "Eid kidswear Bangladesh",
-    "boys girls newborn clothes BD",
+    "kidswear manufacturer Bangladesh",
+    "garment factory Bangladesh",
+    "knit and woven children apparel exporter",
+    "WRAP ACCORD OEKO-TEX garment factory Dhaka",
+    "export children clothing manufacturer",
   ],
   openGraph: {
     type: "website",
-    locale: "en_BD",
+    locale: "en_US",
     siteName: siteConfig.brand.name,
     title: `${siteConfig.brand.name} — ${siteConfig.brand.tagline.en}`,
     description:
-      "Soft 100% combed cotton, needle-safe stitching, and skin-gentle dyes crafted in Bangladesh since 1993.",
+      "Compliant knit & woven kidswear manufacturer in Bangladesh since 1993. Trusted by global retailers across the USA, Europe, and Japan.",
     images: [
       {
         url: siteConfig.hero.image,
@@ -37,11 +36,6 @@ export const metadata: Metadata = {
         alt: siteConfig.hero.imageAlt.en,
       },
     ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${siteConfig.brand.name} — ${siteConfig.brand.tagline.en}`,
-    description: "Export-grade kidswear for ages 0–14, crafted in Bangladesh since 1993.",
   },
 };
 
@@ -65,20 +59,18 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col bg-ivory text-navy">
-        <Providers>
-          <a
-            href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-navy focus:px-4 focus:py-2 focus:text-white"
-          >
-            Skip to main content
-          </a>
-          <Navbar />
-          <main id="main-content" className="flex-1">
-            {children}
-          </main>
-          <Footer />
-          <FloatingWhatsApp />
-        </Providers>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-navy focus:px-4 focus:py-2 focus:text-white"
+        >
+          Skip to main content
+        </a>
+        <Navbar />
+        <main id="main-content" className="flex-1">
+          {children}
+        </main>
+        <Footer />
+        <FloatingWhatsApp />
       </body>
     </html>
   );

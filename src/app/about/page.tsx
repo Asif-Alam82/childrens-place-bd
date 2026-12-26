@@ -3,11 +3,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  ShieldCheck,
+  Compass,
+  Eye,
+  Sparkles,
   Award,
-  Sun,
-  HeartHandshake,
-  Scissors,
   Factory,
   ArrowRight,
   CheckCircle2,
@@ -15,9 +14,9 @@ import {
 import { siteConfig } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Our Heritage, Craft & Compliance",
+  title: "About Us — Company Profile, Mission & Vision",
   description:
-    "Discover Children Place Ltd. — pioneering knit and woven children's apparel in Bangladesh since 1993 with WRAP, ACCORD, OEKO-TEX® 100, and SEDEX standards.",
+    "Learn about Children Place Ltd. (Est. 1993, Bangladesh) — our mission, vision, strengths, leadership, global buyers, and 30+ years of children's apparel excellence.",
 };
 
 export default function AboutPage() {
@@ -29,7 +28,9 @@ export default function AboutPage() {
     "Duck Duck Goose",
     "Global Fashion Group",
     "Golden Touch Inc.",
-    "Skiva International",
+    "Skiva International Inc.",
+    "IFG Inc.",
+    "FO International",
     "Mon Petit",
     "Sweet 'n Sassy",
     "Real Love",
@@ -39,6 +40,31 @@ export default function AboutPage() {
     "Morini",
   ];
 
+  const profileRows = [
+    { label: "Name of the Factory", value: "Children Place Limited (Est. 1993)" },
+    { label: "Trade License Number", value: siteConfig.brand.tradeLicense },
+    { label: "VAT RC Number", value: siteConfig.brand.vatNumber },
+    { label: "Tax Identification Number (TIN)", value: siteConfig.brand.tinNumber },
+    {
+      label: "Compliance & Certifications",
+      value: "WRAP, ACCORD, OEKO-TEX® 100, SEDEX-SMETA, BSCI (on process), ZDHC",
+    },
+    {
+      label: "Product Range",
+      value:
+        "Kid's Fashion Programme (T-Shirt, Pant, Legging, Shortall, S&P, Romper, Panty, Dress Sets) & Men's / Ladies' Shirt, Skirt, Pant, Padded Jacket & Denim Jacket",
+    },
+    {
+      label: "Production Capacity",
+      value: "800,000 pcs / 400,000 sets monthly · 4.0M Woven & 5.0M Knit sets annually",
+    },
+    { label: "Number of Employees", value: "1,239 Total (Female: 867 · Male: 372)" },
+    {
+      label: "Machines & Expansion Plan",
+      value: "770 Machine Sets running · Expanding up to 2,112 Machines / 66 Lines",
+    },
+  ];
+
   return (
     <div className="bg-ivory min-h-screen">
       {/* Editorial Hero */}
@@ -46,30 +72,31 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <div className="lg:col-span-6 space-y-5">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-terracotta">
-              Est. {siteConfig.brand.foundedYear} · Bangladesh
+              About Children Place Ltd. · Est. {siteConfig.brand.foundedYear}
             </p>
             <h1 className="font-serif text-4xl sm:text-5xl font-medium text-navy leading-tight">
-              Where Threads Weave Stories &amp; Stitches Craft Childhood Joy
+              Where Threads Weave Stories &amp; Stitches Craft Dreams
             </h1>
-            <p className="text-base leading-relaxed text-navy/80">
-              For over three decades, <strong>Children Place Ltd.</strong> has
-              stood as a pioneer in crafting knit (60%) and woven (40%)
-              children&apos;s apparel in Bangladesh — uniting world-class export
-              manufacturing with genuine care for every child who wears our
-              garments.
+            <p className="text-sm sm:text-base leading-relaxed text-navy/80">
+              In a world where threads weave stories and stitches craft dreams,{" "}
+              <strong>Children Place Ltd.</strong> stands as a pioneer in
+              crafting knit and woven children&apos;s apparel in Bangladesh. Our
+              passion lies in curating clothing ensembles that capture the
+              essence of childhood joy while meeting the highest global
+              compliance and quality standards.
             </p>
             <p className="text-sm leading-relaxed text-navy/75">
-              From 100% combed cotton single jersey and soft brushed twill to
-              in-house metallic embroidery, pigment/puff chest prints, and our
-              dedicated All-Over Print (AOP) unit, everything happens under one
-              compliant roof.
+              Backed by over 25–30 years of consistent growth, integrated ERP
+              production planning, and a loyal, multi-skilled team of 1,239
+              professionals, we serve leading international retail houses across
+              the USA, Europe, and Japan.
             </p>
           </div>
           <div className="lg:col-span-6">
             <div className="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-lg bg-oat">
               <Image
                 src={siteConfig.brandStoryTeaser.image}
-                alt={siteConfig.brandStoryTeaser.imageAlt.en}
+                alt="Children Place Ltd skilled apparel manufacturing atelier in Bangladesh"
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 50vw"
@@ -80,162 +107,126 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Key Factory Facts */}
-      <section className="py-12 bg-navy text-ivory">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
-          {[
-            { num: "800,000+", label: "Monthly Piece Capacity (400K Sets)" },
-            { num: "1,239", label: "Skilled Artisans (867 Female · 372 Male)" },
-            { num: "66 Lines", label: "22 Running · Expanding to 2,112 Machines" },
-            { num: "100%", label: "Metal-Checked & Needle-Safe Garments" },
-          ].map((item) => (
-            <div key={item.label} className="p-3">
-              <p className="font-serif text-3xl sm:text-4xl font-semibold text-ochre">
-                {item.num}
-              </p>
-              <p className="mt-1.5 text-xs text-ivory/80">{item.label}</p>
+      {/* Mission, Strengths & Vision (Directly from Brochure) */}
+      <section className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="rounded-3xl bg-white border border-linen border-t-4 border-t-terracotta p-7 space-y-3 shadow-2xs">
+            <div className="w-10 h-10 rounded-xl bg-[#FFF0ED] text-terracotta flex items-center justify-center">
+              <Compass className="w-5 h-5" aria-hidden="true" />
             </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Manufacturing Excellence, Safety, Welfare & Sustainability */}
-      <section className="py-16 sm:py-22 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mb-12">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-sage mb-2">
-            Our Standards
-          </p>
-          <h2 className="font-serif text-3xl sm:text-4xl font-medium text-navy">
-            Built on Precision, Child Safety &amp; Responsibility
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-          <div className="rounded-3xl bg-white border border-linen p-7 space-y-3">
-            <div className="w-11 h-11 rounded-2xl bg-[#FFF0ED] text-terracotta flex items-center justify-center">
-              <Scissors className="w-5 h-5" aria-hidden="true" />
-            </div>
-            <h3 className="font-serif text-xl font-medium text-navy">
-              In-House Embellishments &amp; ERP Precision
-            </h3>
-            <p className="text-sm leading-relaxed text-navy/75">
-              Our integrated ERP system, industrial engineers, and Traffic Light
-              System (TLS) orchestrate every production line with lean
-              manufacturing discipline — paired with in-house embroidery, chest
-              prints (pigment, puff, glitter, rubber), and All-Over Print (AOP).
+            <h2 className="font-serif text-2xl font-medium text-navy">Our Mission</h2>
+            <p className="text-sm leading-relaxed text-navy/80">
+              To be a world-class manufacturer of high-quality Children&apos;s,
+              Men&apos;s, and Ladies&apos; apparel in Asia by delivering
+              unrivaled expertise, reliable on-time service, and a deeply
+              ingrained dedication to perfection in every garment.
             </p>
           </div>
 
-          <div className="rounded-3xl bg-white border border-linen p-7 space-y-3">
-            <div className="w-11 h-11 rounded-2xl bg-[#E6F7F4] text-sage flex items-center justify-center">
-              <ShieldCheck className="w-5 h-5" aria-hidden="true" />
+          <div className="rounded-3xl bg-white border border-linen border-t-4 border-t-sky p-7 space-y-3 shadow-2xs">
+            <div className="w-10 h-10 rounded-xl bg-[#EDF5FD] text-sky flex items-center justify-center">
+              <Sparkles className="w-5 h-5" aria-hidden="true" />
             </div>
-            <h3 className="font-serif text-xl font-medium text-navy">
-              Unwavering Child Safety &amp; Garment Care
-            </h3>
-            <p className="text-sm leading-relaxed text-navy/75">
-              Every single stitch adheres to stringent needle-safety
-              regulations. Finished garments undergo meticulous metal detection
-              checks before packaging and rest in moisture-controlled rooms to
-              preserve softness and freshness.
-            </p>
+            <h2 className="font-serif text-2xl font-medium text-navy">Our Strengths</h2>
+            <ul className="space-y-2 text-sm text-navy/80">
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="w-4 h-4 text-sky shrink-0 mt-0.5" aria-hidden="true" />
+                <span>Specialized in niche kids programmes, school wear, uniforms &amp; fast-fashion</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="w-4 h-4 text-sky shrink-0 mt-0.5" aria-hidden="true" />
+                <span>Multi-skilled technical product development &amp; sample-making teams</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="w-4 h-4 text-sky shrink-0 mt-0.5" aria-hidden="true" />
+                <span>Diverse knit &amp; woven range with loyal, experienced management</span>
+              </li>
+            </ul>
           </div>
 
-          <div className="rounded-3xl bg-white border border-linen p-7 space-y-3">
-            <div className="w-11 h-11 rounded-2xl bg-[#EDF5FD] text-sky flex items-center justify-center">
-              <HeartHandshake className="w-5 h-5" aria-hidden="true" />
+          <div className="rounded-3xl bg-white border border-linen border-t-4 border-t-sage p-7 space-y-3 shadow-2xs">
+            <div className="w-10 h-10 rounded-xl bg-[#E6F7F4] text-sage flex items-center justify-center">
+              <Eye className="w-5 h-5" aria-hidden="true" />
             </div>
-            <h3 className="font-serif text-xl font-medium text-navy">
-              Workforce Welfare &amp; Fire Safety
-            </h3>
-            <p className="text-sm leading-relaxed text-navy/75">
-              We provide subsidized meals, free transportation, monthly 100%
-              attendance bonuses, free medical care (with trained first-aid
-              personnel for every 150 employees), provident fund benefits,
-              RCD-protected power, and central wet-hydrant fire defense systems.
-            </p>
-          </div>
-
-          <div className="rounded-3xl bg-white border border-linen p-7 space-y-3">
-            <div className="w-11 h-11 rounded-2xl bg-[#FFF5E6] text-[#B87D0E] flex items-center justify-center">
-              <Sun className="w-5 h-5" aria-hidden="true" />
-            </div>
-            <h3 className="font-serif text-xl font-medium text-navy">
-              Environmental Stewardship &amp; Sustainability
-            </h3>
-            <p className="text-sm leading-relaxed text-navy/75">
-              Eco-consciousness is woven into our daily operations: solar
-              electricity adoption, energy-efficient servo motors, factory-wide
-              LED lighting, rainwater harvesting, advanced water treatment, and
-              recycled raw material sourcing wherever possible.
+            <h2 className="font-serif text-2xl font-medium text-navy">Our Vision</h2>
+            <p className="text-sm leading-relaxed text-navy/80">
+              To continue expanding alongside our global retail partners while
+              caring deeply for our workforce and community — keeping worker
+              welfare, environmental stewardship, and sustainability at the
+              forefront of our future.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Certifications & Global Buyers */}
+      {/* Official Company Profile Fact Sheet */}
       <section className="py-16 bg-white border-y border-linen">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
-          <div className="lg:col-span-5 space-y-4">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-sage inline-flex items-center gap-1.5">
-              <Award className="w-4 h-4" aria-hidden="true" />
-              <span>Compliance &amp; Certifications</span>
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-8">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-sage mb-2">
+              Corporate Fact Sheet
             </p>
-            <h2 className="font-serif text-2xl sm:text-3xl font-medium text-navy">
-              Aligned with Global Ethical &amp; Textile Standards
+            <h2 className="font-serif text-3xl font-medium text-navy">
+              Company Profile at a Glance
             </h2>
-            <div className="flex flex-wrap gap-2.5 pt-2">
-              {siteConfig.brandStoryTeaser.certifications.map((cert) => (
-                <span
-                  key={cert}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#E6F7F4] text-[#146B5E] px-4 py-2 text-xs font-bold"
-                >
-                  <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
-                  {cert}
-                </span>
-              ))}
-            </div>
-            <p className="text-xs text-navy/60 pt-2">
-              Trade License: {siteConfig.brand.tradeLicense} · VAT RC:{" "}
-              {siteConfig.brand.vatNumber} · TIN: {siteConfig.brand.tinNumber}
-            </p>
           </div>
 
-          <div className="lg:col-span-7 space-y-4">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-terracotta inline-flex items-center gap-1.5">
-              <Factory className="w-4 h-4" aria-hidden="true" />
-              <span>International Retail Partners</span>
-            </p>
-            <h2 className="font-serif text-2xl sm:text-3xl font-medium text-navy">
-              Trusted Across the USA, Europe &amp; Japan
-            </h2>
-            <div className="flex flex-wrap gap-2.5 pt-2">
-              {globalBuyers.map((buyer) => (
-                <span
-                  key={buyer}
-                  className="rounded-xl border border-linen bg-ivory px-4 py-2 text-xs sm:text-sm font-serif font-medium text-navy"
+          <div className="overflow-hidden rounded-3xl border border-linen">
+            <dl className="divide-y divide-linen bg-white">
+              {profileRows.map((row) => (
+                <div
+                  key={row.label}
+                  className="grid grid-cols-1 sm:grid-cols-12 gap-2 px-6 py-4 hover:bg-ivory/70"
                 >
-                  {buyer}
-                </span>
+                  <dt className="sm:col-span-4 text-xs font-bold uppercase tracking-wider text-navy/65">
+                    {row.label}
+                  </dt>
+                  <dd className="sm:col-span-8 text-sm font-medium text-navy">
+                    {row.value}
+                  </dd>
+                </div>
               ))}
-            </div>
+            </dl>
           </div>
         </div>
       </section>
 
-      {/* Leadership & CTA */}
-      <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Global Export Buyers & Board of Directors */}
+      <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <div className="rounded-3xl bg-white border border-linen p-8 sm:p-10 space-y-5">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-terracotta inline-flex items-center gap-1.5">
+            <Award className="w-4 h-4" aria-hidden="true" />
+            <span>Global Customer Portfolio</span>
+          </p>
+          <h2 className="font-serif text-2xl sm:text-3xl font-medium text-navy">
+            International Retailers &amp; Brands We Manufacture For
+          </h2>
+          <div className="flex flex-wrap gap-2.5 pt-1">
+            {globalBuyers.map((buyer) => (
+              <span
+                key={buyer}
+                className="rounded-xl border border-linen bg-ivory px-4 py-2 text-xs sm:text-sm font-serif font-medium text-navy"
+              >
+                {buyer}
+              </span>
+            ))}
+          </div>
+        </div>
+
         <div className="rounded-3xl bg-white border border-linen p-8 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <div className="space-y-3">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-navy/55">
               Board of Directors
             </p>
             <h2 className="font-serif text-2xl sm:text-3xl font-medium text-navy">
-              Guided by Experienced Leadership
+              Direct Leadership Accessibility
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
               {siteConfig.brand.contact.leadershipEmails.map((leader) => (
-                <div key={leader.email} className="rounded-2xl bg-ivory border border-linen p-4">
+                <div
+                  key={leader.email}
+                  className="rounded-2xl bg-ivory border border-linen p-4"
+                >
                   <p className="font-serif font-semibold text-navy">{leader.name}</p>
                   <p className="text-xs text-navy/65">{leader.role.en}</p>
                   <a
@@ -248,19 +239,21 @@ export default function AboutPage() {
               ))}
             </div>
           </div>
+
           <div className="flex flex-wrap gap-3 shrink-0">
             <Link
-              href="/shop"
-              className="inline-flex items-center gap-2 rounded-full bg-navy px-7 py-3.5 text-sm font-bold text-white hover:bg-terracotta transition-colors"
+              href="/factory"
+              className="inline-flex items-center gap-2 rounded-full bg-navy px-7 py-3.5 text-sm font-bold text-white hover:bg-sage transition-colors"
             >
-              <span>Explore Collection</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              <Factory className="w-4 h-4" aria-hidden="true" />
+              <span>View Factory</span>
             </Link>
             <Link
-              href="/contact"
+              href="/products"
               className="inline-flex items-center gap-2 rounded-full border border-navy/25 px-7 py-3.5 text-sm font-semibold text-navy hover:border-navy transition-colors"
             >
-              <span>Wholesale &amp; Contact</span>
+              <span>View Products</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
           </div>
         </div>

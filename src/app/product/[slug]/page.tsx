@@ -20,11 +20,11 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const product = getProductBySlug(slug);
-  if (!product) return { title: "Product Not Found" };
+  if (!product) return { title: "Style Not Found" };
 
   return {
-    title: product.name.en,
-    description: `${product.shortDescription.en} — Crafted in Bangladesh by Children Place Ltd.`,
+    title: `${product.name.en} (${product.sku})`,
+    description: `${product.shortDescription.en} — Manufactured by Children Place Ltd., Bangladesh.`,
     openGraph: {
       title: `${product.name.en} | ${siteConfig.brand.name}`,
       description: product.description.en,
@@ -51,41 +51,11 @@ export default async function ProductDetailPage({
   }
 
   const relatedProducts = getRelatedProducts(product, 4);
-  const activePrice = product.salePrice ?? product.price;
-
-  // SEO Product JSON-LD Structured Data
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: product.name.en,
-    image: product.images.map((img) => `https://${siteConfig.brand.domain}${img.src}`),
-    description: product.description.en,
-    sku: product.sku,
-    brand: {
-      "@type": "Brand",
-      name: siteConfig.brand.name,
-    },
-    offers: {
-      "@type": "Offer",
-      url: `https://${siteConfig.brand.domain}/product/${product.slug}`,
-      priceCurrency: "BDT",
-      price: activePrice,
-      availability: product.inStock
-        ? "https://schema.org/InStock"
-        : "https://schema.org/OutOfStock",
-    },
-  };
 
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      <ProductDetailClient
-        product={product}
-        relatedProducts={relatedProducts}
-      />
-    </>
+    <ProductDetailClient
+      product={product}
+      relatedProducts={relatedProducts}
+    />
   );
 }
