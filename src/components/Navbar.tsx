@@ -52,13 +52,22 @@ export function Navbar() {
       {/* 4-Color Joyful Brand Ribbon */}
       <div className="h-1 w-full brand-ribbon" aria-hidden="true" />
 
-      {/* Top B2B Manufacturer Credentials Bar */}
+      {/* Top B2B Manufacturer Credentials Bar (includes mobile Request Quote pill so Brand Logo has full breathing room) */}
       <div className="bg-navy text-ivory text-[11px] sm:text-xs py-1.5 sm:py-2 px-3 sm:px-4">
-        <div className="container-premium !px-0 flex items-center justify-between gap-4">
-          <p className="truncate font-medium tracking-wide text-ivory/90 text-center md:text-left flex-1">
+        <div className="container-premium !px-0 flex items-center justify-between gap-3">
+          <p className="truncate font-medium tracking-wide text-ivory/90 text-left flex-1">
             Export-Grade Knit &amp; Woven Kidswear Manufacturer in Bangladesh · Est.{" "}
             {siteConfig.brand.foundedYear} · WRAP, ACCORD &amp; OEKO-TEX® Aligned
           </p>
+          {/* Mobile Request Quote pill — 100% visible on 360px/390px/414px without crowding Brand Logo */}
+          <Link
+            href="/contact"
+            id="navbar-inquiry-cta-mobile"
+            className="sm:hidden shrink-0 inline-flex items-center gap-1 rounded-full bg-terracotta px-3 py-1 text-[11px] font-bold text-white hover:bg-terracotta-dark transition-colors whitespace-nowrap"
+          >
+            <span>Request Quote</span>
+            <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+          </Link>
           <div className="hidden md:flex items-center gap-4 shrink-0 text-ivory/90 font-medium">
             <a
               href="mailto:shameem@childrenplacebd.com"
@@ -71,16 +80,16 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Main Navigation Row */}
+      {/* Main Navigation Row — Spacious height for prominent Brand Logo & Tagline */}
       <div className="container-premium !px-3 sm:!px-6 lg:!px-8">
-        <div className="flex items-center justify-between h-14 sm:h-[74px] gap-2 sm:gap-4">
-          {/* Left: Hamburger + Logo */}
-          <div className="flex items-center gap-1 sm:gap-3 min-w-0">
+        <div className="flex items-center justify-between h-[68px] sm:h-[82px] lg:h-[88px] gap-2 sm:gap-4">
+          {/* Left: Hamburger + Prominent Brand Logo */}
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <button
               type="button"
               id="mobile-menu-toggle"
               onClick={() => setMobileOpen((v) => !v)}
-              className="lg:hidden inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 -ml-1 rounded-xl text-navy hover:bg-oat transition-colors shrink-0 cursor-pointer"
+              className="lg:hidden inline-flex items-center justify-center w-10 h-10 -ml-1 rounded-xl text-navy hover:bg-oat transition-colors shrink-0 cursor-pointer"
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav-panel"
@@ -101,7 +110,7 @@ export function Navbar() {
           {/* Desktop Navigation with Clear Active Indicator */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden lg:flex items-center gap-1 xl:gap-2"
+            className="hidden lg:flex items-center gap-1 xl:gap-1.5"
           >
             {NAV_ITEMS.map((item) => {
               const isActive = isRouteActive(item.href);
@@ -110,7 +119,7 @@ export function Navbar() {
                   key={item.href}
                   href={item.href}
                   aria-current={isActive ? "page" : undefined}
-                  className={`relative whitespace-nowrap px-4 py-2 text-sm font-semibold rounded-full transition-colors ${
+                  className={`relative whitespace-nowrap px-3.5 xl:px-4 py-2 text-sm font-semibold rounded-full transition-colors ${
                     isActive
                       ? "bg-oat text-navy"
                       : "text-navy/75 hover:text-navy hover:bg-oat/60"
@@ -128,15 +137,15 @@ export function Navbar() {
             })}
           </nav>
 
-          {/* Right B2B Inquiry CTA — Guaranteed full-fit at 360px, 390px, 414px */}
-          <div className="flex items-center shrink-0">
+          {/* Desktop / Tablet Request Quote CTA */}
+          <div className="hidden sm:flex items-center shrink-0">
             <Link
               href="/contact"
               id="navbar-inquiry-cta"
-              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-navy px-2.5 min-[390px]:px-3 sm:px-5 py-2 sm:py-2.5 text-[11px] min-[390px]:text-[11.5px] sm:text-sm font-semibold text-white hover:bg-terracotta transition-all whitespace-nowrap shadow-xs hover:shadow-md"
+              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-navy px-5 py-2.5 text-sm font-semibold text-white hover:bg-terracotta transition-all whitespace-nowrap shadow-xs hover:shadow-md"
             >
               <span>Request Quote</span>
-              <ArrowUpRight className="hidden sm:inline w-4 h-4" aria-hidden="true" />
+              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
             </Link>
           </div>
         </div>
@@ -168,7 +177,7 @@ export function Navbar() {
         </div>
       </nav>
 
-      {/* In-Flow Slide-Down Mobile Menu Panel (Never clipped by header backdrop-filter) */}
+      {/* In-Flow Slide-Down Mobile Menu Panel */}
       {mobileOpen && (
         <div
           id="mobile-nav-panel"
