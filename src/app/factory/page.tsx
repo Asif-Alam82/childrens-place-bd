@@ -60,10 +60,10 @@ const PLANNING_SYSTEMS = [
 export default function FactoryPage() {
   return (
     <div className="bg-ivory min-h-screen">
-      {/* Factory Hero — Showcasing Real Factory Building Photograph */}
+      {/* Factory Hero — Large Standalone Factory Building Showcase */}
       <section className="bg-white border-b border-linen/80 section-space">
-        <div className="container-premium grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          <div className="lg:col-span-6 space-y-5">
+        <div className="container-premium grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="lg:col-span-5 space-y-5">
             <p className="eyebrow-label text-sage inline-flex items-center gap-1.5">
               <Factory className="w-4 h-4" aria-hidden="true" />
               <span>Factory &amp; Infrastructure · Bangladesh</span>
@@ -97,15 +97,14 @@ export default function FactoryPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-6 space-y-4">
-            {/* Real Factory Building Picture from Brochure Cover */}
-            <div className="relative aspect-[16/10] rounded-2xl overflow-hidden shadow-lg border border-linen bg-oat">
+          <div className="lg:col-span-7">
+            <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden shadow-xl border border-linen bg-oat">
               <Image
-                src={assetPath("/images/brand/brochure-cover.jpg")}
+                src={assetPath("/images/brand/factory-building.jpg")}
                 alt="Children Place Ltd. factory building exterior in Bangladesh"
                 fill
                 priority
-                sizes="(max-width: 1024px) 100vw, 50vw"
+                sizes="(max-width: 1024px) 100vw, 60vw"
                 className="object-cover object-center"
               />
             </div>
