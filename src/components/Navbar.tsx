@@ -70,12 +70,12 @@ export function Navbar() {
       <div className="container-premium !px-3 sm:!px-6 lg:!px-8">
         <div className="flex items-center justify-between h-16 sm:h-[74px] gap-2 sm:gap-4">
           {/* Left: Hamburger + Logo */}
-          <div className="flex items-center gap-1.5 sm:gap-3 min-w-0">
+          <div className="flex items-center gap-1 sm:gap-3 min-w-0">
             <button
               type="button"
               id="mobile-menu-toggle"
               onClick={() => setMobileOpen((v) => !v)}
-              className="lg:hidden inline-flex items-center justify-center w-10 h-10 -ml-1 rounded-xl text-navy hover:bg-oat transition-colors shrink-0 cursor-pointer"
+              className="lg:hidden inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 -ml-1 rounded-xl text-navy hover:bg-oat transition-colors shrink-0 cursor-pointer"
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav-panel"
@@ -126,12 +126,12 @@ export function Navbar() {
             })}
           </nav>
 
-          {/* Right B2B Inquiry CTA — Guaranteed full-fit at 360px, 390px, 414px */}
+          {/* Right B2B Inquiry CTA — Guaranteed full-fit with clear gap at 360px, 390px, 414px */}
           <div className="flex items-center shrink-0">
             <Link
               href="/contact"
               id="navbar-inquiry-cta"
-              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-navy px-3 min-[390px]:px-3.5 sm:px-5 py-2 sm:py-2.5 text-[11.5px] min-[390px]:text-xs sm:text-sm font-semibold text-white hover:bg-terracotta transition-all whitespace-nowrap shadow-xs hover:shadow-md"
+              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-navy px-2.5 min-[390px]:px-3 sm:px-5 py-2 sm:py-2.5 text-[11px] min-[390px]:text-[11.5px] sm:text-sm font-semibold text-white hover:bg-terracotta transition-all whitespace-nowrap shadow-xs hover:shadow-md"
             >
               <span>Request Quote</span>
               <ArrowUpRight className="hidden sm:inline w-4 h-4" aria-hidden="true" />

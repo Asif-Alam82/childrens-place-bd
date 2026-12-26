@@ -30,7 +30,7 @@ export function BrandLogo({ compact = false, inverted = false }: BrandLogoProps)
         fill="none"
         aria-hidden="true"
         className={`shrink-0 ${
-          compact ? "w-7 h-7 sm:w-8 sm:h-8" : "w-7 h-7 min-[400px]:w-8 min-[400px]:h-8 sm:w-10 sm:h-10"
+          compact ? "w-6 h-6 sm:w-8 sm:h-8" : "w-6 h-6 min-[410px]:w-8 min-[410px]:h-8 sm:w-10 sm:h-10"
         }`}
       >
         <path
@@ -64,10 +64,10 @@ export function BrandLogo({ compact = false, inverted = false }: BrandLogoProps)
       {/* Colorful Playful-Classy Wordmark + Tagline */}
       <div className="flex flex-col leading-none min-w-0">
         <span
-          className={`font-serif font-bold tracking-[0.02em] sm:tracking-[0.04em] whitespace-nowrap ${
+          className={`font-serif font-bold tracking-normal sm:tracking-[0.04em] whitespace-nowrap ${
             compact
               ? "text-sm sm:text-base"
-              : "text-[12.5px] min-[390px]:text-[14px] sm:text-lg lg:text-[1.18rem]"
+              : "text-[11px] min-[390px]:text-[12.5px] min-[414px]:text-[13.5px] sm:text-lg lg:text-[1.18rem]"
           }`}
           style={{ color: primary }}
         >
@@ -91,7 +91,7 @@ export function BrandLogo({ compact = false, inverted = false }: BrandLogoProps)
         </span>
         {!compact && (
           <span
-            className="mt-0.5 text-[7.5px] min-[390px]:text-[8.5px] sm:text-[10.5px] font-semibold tracking-[0.06em] sm:tracking-[0.09em] uppercase whitespace-nowrap"
+            className="mt-0.5 text-[7px] min-[390px]:text-[8px] sm:text-[10.5px] font-semibold tracking-[0.04em] sm:tracking-[0.09em] uppercase whitespace-nowrap"
             style={{ color: subtext }}
           >
             {siteConfig.brand.tagline.en}
