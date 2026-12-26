@@ -145,9 +145,9 @@ export function Navbar() {
       {/* Always-Visible Mobile Navigation Strip (Home · About Us · Products · Factory · Contact Us) */}
       <nav
         aria-label="Mobile Quick Navigation"
-        className="lg:hidden border-t border-linen/80 bg-ivory/95 px-2 py-2"
+        className="lg:hidden border-t border-linen/80 bg-ivory/95 px-1.5 py-2"
       >
-        <div className="flex items-center justify-between gap-1 max-w-md mx-auto">
+        <div className="flex items-center justify-between gap-0.5 max-w-md mx-auto">
           {NAV_ITEMS.map((item) => {
             const isActive = isRouteActive(item.href);
             return (
@@ -155,7 +155,7 @@ export function Navbar() {
                 key={item.href}
                 href={item.href}
                 aria-current={isActive ? "page" : undefined}
-                className={`whitespace-nowrap rounded-full px-2 min-[390px]:px-2.5 py-1.5 text-[11px] min-[390px]:text-xs font-semibold transition-colors ${
+                className={`whitespace-nowrap rounded-full px-1.5 min-[390px]:px-2 py-1.5 text-[10.5px] min-[390px]:text-[11px] sm:text-xs font-semibold transition-colors ${
                   isActive
                     ? "bg-navy text-white shadow-2xs"
                     : "text-navy/80 hover:bg-oat hover:text-navy"
