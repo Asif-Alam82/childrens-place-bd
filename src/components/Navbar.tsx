@@ -36,19 +36,24 @@ export function Navbar() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [mobileOpen]);
 
+  const isRouteActive = (href: string) =>
+    href === "/"
+      ? pathname === "/" || pathname === ""
+      : pathname.startsWith(href);
+
   return (
     <header
       className={`sticky top-0 z-40 w-full transition-all duration-300 ${
         scrolled
-          ? "bg-white/88 backdrop-blur-xl border-b border-linen shadow-[0_8px_28px_-18px_rgba(22,43,70,0.22)]"
-          : "bg-white/95 backdrop-blur-md border-b border-linen/80"
+          ? "bg-white/95 backdrop-blur-xl border-b border-linen shadow-[0_8px_28px_-18px_rgba(22,43,70,0.22)]"
+          : "bg-white/98 backdrop-blur-md border-b border-linen/80"
       }`}
     >
       {/* 4-Color Joyful Brand Ribbon */}
       <div className="h-1 w-full brand-ribbon" aria-hidden="true" />
 
       {/* Top B2B Manufacturer Credentials Bar */}
-      <div className="bg-navy text-ivory text-[11px] sm:text-xs py-2 px-3 sm:px-4">
+      <div className="bg-navy text-ivory text-[11px] sm:text-xs py-1.5 sm:py-2 px-3 sm:px-4">
         <div className="container-premium !px-0 flex items-center justify-between gap-4">
           <p className="truncate font-medium tracking-wide text-ivory/90 text-center md:text-left flex-1">
             Export-Grade Knit &amp; Woven Kidswear Manufacturer in Bangladesh · Est.{" "}
@@ -66,9 +71,9 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Main Navigation Row: Home | About Us | Products | Factory | Contact Us */}
+      {/* Main Navigation Row */}
       <div className="container-premium !px-3 sm:!px-6 lg:!px-8">
-        <div className="flex items-center justify-between h-16 sm:h-[74px] gap-2 sm:gap-4">
+        <div className="flex items-center justify-between h-14 sm:h-[74px] gap-2 sm:gap-4">
           {/* Left: Hamburger + Logo */}
           <div className="flex items-center gap-1 sm:gap-3 min-w-0">
             <button
@@ -99,10 +104,7 @@ export function Navbar() {
             className="hidden lg:flex items-center gap-1 xl:gap-2"
           >
             {NAV_ITEMS.map((item) => {
-              const isActive =
-                item.href === "/"
-                  ? pathname === "/" || pathname === ""
-                  : pathname.startsWith(item.href);
+              const isActive = isRouteActive(item.href);
               return (
                 <Link
                   key={item.href}
@@ -126,7 +128,7 @@ export function Navbar() {
             })}
           </nav>
 
-          {/* Right B2B Inquiry CTA — Guaranteed full-fit with clear gap at 360px, 390px, 414px */}
+          {/* Right B2B Inquiry CTA — Guaranteed full-fit at 360px, 390px, 414px */}
           <div className="flex items-center shrink-0">
             <Link
               href="/contact"
@@ -140,46 +142,67 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Full-Width Slide-Down Mobile Menu Panel with Large 48px+ Tap Targets */}
+      {/* Always-Visible Mobile Navigation Strip (Home · About Us · Products · Factory · Contact Us) */}
+      <nav
+        aria-label="Mobile Quick Navigation"
+        className="lg:hidden border-t border-linen/80 bg-ivory/95 px-2 py-2"
+      >
+        <div className="flex items-center justify-between gap-1 max-w-md mx-auto">
+          {NAV_ITEMS.map((item) => {
+            const isActive = isRouteActive(item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={isActive ? "page" : undefined}
+                className={`whitespace-nowrap rounded-full px-2 min-[390px]:px-2.5 py-1.5 text-[11px] min-[390px]:text-xs font-semibold transition-colors ${
+                  isActive
+                    ? "bg-navy text-white shadow-2xs"
+                    : "text-navy/80 hover:bg-oat hover:text-navy"
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </div>
+      </nav>
+
+      {/* In-Flow Slide-Down Mobile Menu Panel (Never clipped by header backdrop-filter) */}
       {mobileOpen && (
         <div
           id="mobile-nav-panel"
-          className="lg:hidden fixed inset-x-0 top-[calc(theme(spacing.16)+2.25rem)] bottom-0 z-50 bg-white/98 backdrop-blur-xl border-t border-linen overflow-y-auto animate-fade-up"
+          className="lg:hidden border-t border-linen bg-white shadow-xl max-h-[calc(100vh-8rem)] overflow-y-auto"
         >
           <nav
             aria-label="Mobile Navigation"
-            className="container-premium py-6 flex flex-col justify-between min-h-full"
+            className="px-4 py-5 space-y-2"
           >
-            <div className="flex flex-col gap-2">
-              {NAV_ITEMS.map((item) => {
-                const isActive =
-                  item.href === "/"
-                    ? pathname === "/" || pathname === ""
-                    : pathname.startsWith(item.href);
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    aria-current={isActive ? "page" : undefined}
-                    onClick={() => setMobileOpen(false)}
-                    className={`flex items-center justify-between min-h-[52px] px-4 py-3 rounded-2xl text-base font-semibold transition-colors ${
-                      isActive
-                        ? "bg-oat text-navy border-l-4 border-terracotta"
-                        : "text-navy/85 hover:bg-ivory"
-                    }`}
-                  >
-                    <span>{item.label}</span>
-                    {isActive && (
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-terracotta">
-                        Current
-                      </span>
-                    )}
-                  </Link>
-                );
-              })}
-            </div>
+            {NAV_ITEMS.map((item) => {
+              const isActive = isRouteActive(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={isActive ? "page" : undefined}
+                  onClick={() => setMobileOpen(false)}
+                  className={`flex items-center justify-between min-h-[50px] px-4 py-3 rounded-2xl text-base font-semibold transition-colors ${
+                    isActive
+                      ? "bg-oat text-navy border-l-4 border-terracotta"
+                      : "text-navy/85 hover:bg-ivory"
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  {isActive && (
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-terracotta">
+                      Current
+                    </span>
+                  )}
+                </Link>
+              );
+            })}
 
-            <div className="mt-8 pt-6 border-t border-linen space-y-4">
+            <div className="pt-4 mt-3 border-t border-linen space-y-3">
               <Link
                 href="/contact"
                 onClick={() => setMobileOpen(false)}
